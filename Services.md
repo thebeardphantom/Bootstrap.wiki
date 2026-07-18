@@ -1,8 +1,6 @@
 # Writing Services
 
-A service is a plain C# class that implements `IService` and is added to a [Service List](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
-
-## The `IService` Interface
+A service is a **plain C# class** that implements `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)) and is added to a [Service List](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
 
 ```csharp
 public interface IService
@@ -11,30 +9,18 @@ public interface IService
 }
 ```
 
-That's the entire required contract. A service must also:
-- Be a concrete class (not abstract, not an interface)
-- Not derive from `UnityEngine.Object` (no `MonoBehaviour`s or `ScriptableObject`s)
-- Have a parameterless constructor
+A service must:
+- Be a concrete class (not abstract, not an interface).
+- Not derive from `UnityEngine.Object` (no `MonoBehaviour`s or `ScriptableObject`s).
+- Have a parameterless constructor.
 
-`InitService` is where setup happens, but it should be limited to **self setup**: work that only touches this service's own state. Anything that depends on another service should be scheduled as **cooperative work** instead. See below for the distinction.
+`InitService` is where setup happens, but it should be limited to **self setup**: work that only touches this service's own state. Anything that depends on another service should be scheduled as **cooperative work** instead. See [Self Setup and Cooperative Work](#self-setup-and-cooperative-work) for more details.
 
-## Optional Capability Interfaces
-
-A service can opt into additional behavior with these interfaces. These interfaces below already extend `IService`, so they're implemented instead of `IService`, not alongside it:
-
-| Interface | Purpose |
-|---|---|
-| `IServiceWithInitPriority` | Controls where this service falls in [init order](#initialization-order) |
-| `IServiceWithCustomBindings` | Exposes the service under additional types (e.g. an interface it implements), instead of just its declared type |
-| `IServiceWithUpdateLoop` / `IServiceWithLateUpdateLoop` / `IServiceWithFixedUpdateLoop` | Per-frame callbacks, without needing a `MonoBehaviour` |
-
-Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked when the App is quitting or resetting.
-
-## Self Setup vs. Cooperative Work
+## Self Setup and Cooperative Work
 
 `InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. Anything a service does inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
-Work that does depend on other services is **cooperative work**, and belongs on `context.Scheduler` instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the `AsyncTaskFlush` step of the [[Bootstrap Flow|Bootstrap-Flow]]), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
+Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the `AsyncTaskFlush` step of the [[Bootstrap Flow|Bootstrap-Flow]]), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
 ```csharp
 [Serializable]
@@ -69,6 +55,19 @@ public class SaveDataService : IService
 ```
 
 `Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
+
+## Optional Capability Interfaces
+
+A service can opt into additional behavior with these interfaces. These interfaces below already extend `IService`, so **they're implemented instead of `IService`, not alongside it**:
+
+| Interface | Purpose |
+|---|---|
+| `IServiceWithInitPriority` | Controls where this service falls in [init order](#initialization-order) |
+| `IServiceWithCustomBindings` | Exposes the service under additional types (e.g. an interface it implements), instead of just its declared type |
+| `IServiceWithUpdateLoop` / `IServiceWithLateUpdateLoop` / `IServiceWithFixedUpdateLoop` | Per-frame callbacks, without needing a `MonoBehaviour` |
+
+Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked automatically when the [AppInstance](App#appinstance) is quitting or resetting.
+
 
 ## Referencing Other Services
 
