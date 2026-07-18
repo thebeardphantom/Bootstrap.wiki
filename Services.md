@@ -78,15 +78,27 @@ Looking up another service from inside `InitService` itself isn't safe, since th
 
 # Accessing Services
 
-Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [[Bootstrap Flow|Bootstrap-Flow]]'s Service Binding step. There are three ways to do that lookup:
+Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [[Bootstrap Flow|Bootstrap-Flow]]'s Service Binding step. There are three ways to do that lookup.
 
-- **`App.Locate<T>()`** and **`App.TryLocate<T>()`**: the direct lookup. `Locate<T>()` throws if the service can't be found; `TryLocate<T>()` returns `false` instead.
-- **`ServiceRef<T>.Instance`** and **`ServiceRef<T>.TryGetInstance(out T instance)`**: a cached wrapper around the same lookup. The first access resolves and caches the instance; later accesses return the cached value directly instead of hitting the locator again. The cache clears itself automatically whenever the app deinitializes, so it never holds on to a stale instance across a reset or a Play mode stop.
-- **A source-generated singleton-like accessor**: applying [[Source Generation|Source-Generation]]'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
+## `App.Locate<T>()` and `App.TryLocate<T>()`
+
+The direct lookup. `Locate<T>()` throws if the service can't be found; `TryLocate<T>(out T service)` returns `false` instead.
+
+## Source-Generated Singleton Accessor
+
+Applying [[Source Generation|Source-Generation]]'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
+
+## `ServiceRef<T>`
+
+A cached wrapper around the same lookup: `ServiceRef<T>.Instance` and `ServiceRef<T>.TryGetInstance(out T instance)`. The first access resolves and caches the instance; later accesses return the cached value directly instead of hitting the locator again. The cache clears itself automatically whenever the App deinitializes, so it never holds on to a stale instance across a reset or play mode sessions.
+
+## Custom Bindings
 
 A service is normally located by its own declared type. A service that implements `IServiceWithCustomBindings` (see [Optional Capability Interfaces](#optional-capability-interfaces)) can additionally be located under other types, such as an interface it implements.
 
-None of these lookups succeed until the Service Binding step has completed. Looking one up any earlier, including from inside another service's own `InitService`, either throws (`Locate<T>()`) or fails (`TryLocate<T>()`, `TryGetInstance`).
+## Timing
+
+None of these lookups succeed until the Service Binding step has completed. Looking one up any earlier, including from inside another service's own `InitService`, either throws (`Locate<T>()`) or fails (`TryLocate<T>(out T service)`, `TryGetInstance`).
 
 # Service Lists
 
