@@ -14,7 +14,7 @@ All generated assets are placed under `Assets/Bootstrap/`.
 
 ### Create Bootstrap Scene
 
-Creates an empty scene at `Assets/Bootstrap/Bootstrap.unity`. This is the scene Bootstrap always enters Play mode through, regardless of which scene you were editing. See the [[Home]] page for why that matters.
+Creates an empty scene at `Assets/Bootstrap/Bootstrap.unity`. This is the scene Bootstrap always enters Play mode through, regardless of which scene you were editing. See [[Bootstrap Flow|Bootstrap-Flow]] for exactly how that redirect works.
 
 ### Modify Scenes List
 

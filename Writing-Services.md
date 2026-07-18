@@ -16,23 +16,65 @@ That's the entire required contract. A service must also:
 - Not derive from `UnityEngine.Object` (no `MonoBehaviour`s or `ScriptableObject`s)
 - Have a parameterless constructor
 
-`InitService` is where setup happens. `BootstrapContext` exposes a scheduler for queuing follow-up work (including async work) that runs as part of the bootstrap flow rather than firing-and-forgetting.
+`InitService` is where setup happens, but it should be limited to **self setup**: work that only touches this service's own state. Anything that depends on another service should be scheduled as **cooperative work** instead. See below for the distinction.
 
 ## Optional Capability Interfaces
 
-A service can opt into additional behavior by implementing any of these alongside `IService`:
+A service can opt into additional behavior with these interfaces. These interfaces below already extend `IService`, so they're implemented instead of `IService`, not alongside it:
 
 | Interface | Purpose |
 |---|---|
-| `IDisposable` | Cleanup when the app tears down |
 | `IServiceWithInitPriority` | Controls where this service falls in init order. See [[Service Lists|Service-Lists]] |
 | `IServiceWithCustomBindings` | Exposes the service under additional types (e.g. an interface it implements), instead of just its declared type |
 | `IServiceWithUpdateLoop` / `IServiceWithLateUpdateLoop` / `IServiceWithFixedUpdateLoop` | Per-frame callbacks, without needing a `MonoBehaviour` |
 
+Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked when the App is quitting or resetting.
+
+## Self Setup vs. Cooperative Work
+
+`InitService` runs in priority order (see [[Service Lists|Service-Lists]]), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. Anything a service does inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
+
+Work that does depend on other services is **cooperative work**, and belongs on `context.Scheduler` instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the `AsyncTaskFlush` step of the [[Bootstrap Flow|Bootstrap-Flow]]), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
+
+```csharp
+[Serializable]
+public class SaveDataService : IService
+{
+    private Dictionary<string, SaveSlot> _slots;
+
+    public void InitService(BootstrapContext context)
+    {
+        // Self setup: only touches this service's own state, safe to run immediately.
+        _slots = new Dictionary<string, SaveSlot>();
+
+        // Cooperative work: depends on another service, deferred until every
+        // service has finished InitService.
+        context.Scheduler.Schedule(LoadSlotsFromDiskAsync);
+    }
+
+    private async Awaitable LoadSlotsFromDiskAsync()
+    {
+        // FileIOService is another service, so it's only safe to look up
+        // and use here, not from InitService.
+        var fileIO = App.Locate<FileIOService>();
+
+        foreach (string path in fileIO.EnumerateFiles("Save/"))
+        {
+            byte[] bytes = await fileIO.ReadFileAsync(path);
+            SaveSlot slot = SaveSlot.Deserialize(bytes);
+            _slots[slot.Id] = slot;
+        }
+    }
+}
+```
+
+`Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
+
 ## Referencing Other Services
 
-Services don't take constructor dependencies on each other. Instead, any code (service or otherwise) that needs another service looks it up through `ServiceRef<T>`, the same lazily-resolving accessor used by game code (see the [[Home]] overview). There's no special-cased way for services to reach each other beyond that.
+Services don't take constructor dependencies on each other. There are two intended ways to reference one instead:
 
-## Logging
+- `App.Locate<T>()` and `App.TryLocate<T>()`.
+- A **singleton-like accessor** generated via [[Source Generation|Source-Generation]], which wraps the same lookup behind a static property.
 
-Applying `[GenerateLogger]` to a service class (it must be `partial`) source-generates a static, per-class logger field, giving each service its own categorized log output without any manual setup. This is a general-purpose source-gen feature, not limited to services, but it's commonly used on them.
+Looking up another service from inside `InitService` itself isn't safe, since that other service may not have run its own `InitService` yet. Do that lookup from cooperative work scheduled on `context.Scheduler` instead, where every service is guaranteed to be ready.
