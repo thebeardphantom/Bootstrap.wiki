@@ -20,7 +20,7 @@ A service must:
 
 `InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. Anything a service does inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
-Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the `AsyncTaskFlush` step of the [[Bootstrap Flow|Bootstrap-Flow]]), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
+Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler()` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-entering-play-mode), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
 ```csharp
 [Serializable]
@@ -73,7 +73,7 @@ Your services can also implement `IDisposable`, and they will have their `Dispos
 
 Services don't take constructor dependencies on each other. See [Accessing Services](#accessing-services) below for the ways to look one up instead.
 
-Looking up another service from inside `InitService` itself isn't safe, since that other service may not have run its own `InitService` yet. Do that lookup from cooperative work scheduled on `context.Scheduler` instead, where every service is guaranteed to be ready.
+Looking up another service from inside `InitService` itself isn't safe, since that other service may not have run its own `InitService` yet. Do that lookup from cooperative work scheduled via `context.Scheduler()` instead, where every service is guaranteed to be ready.
 
 # Accessing Services
 
