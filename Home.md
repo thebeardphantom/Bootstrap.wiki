@@ -21,6 +21,7 @@ Services are defined as assets, so game code never has to care whether one exist
 - [[Services]]: how Service List assets are created and used, how to write a service, and every way to access one
 - [[Bootstrap Flow|Bootstrap-Flow]]: what happens from pressing Play through full game bootstrap, and back
 - [[Source Generation|Source-Generation]]: the `[GenerateSingleton]` and `[GenerateLogger]` attributes
+- [[App and AppInstance|App-Core]]: the static `App` entry point and the per-session `AppInstance` behind it
 
 # License
 

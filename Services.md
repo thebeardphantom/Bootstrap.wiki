@@ -86,13 +86,42 @@ Any code that needs a service, whether it's another service, game code, or edito
 
 The most direct way to access a service. `Locate<T>()` throws if the service can't be found. `TryLocate<T>(out T service)` returns `false` instead.
 
+```csharp
+MatchmakingService matchmaking = App.Locate<MatchmakingService>();
+
+if (App.TryLocate(out MatchmakingService matchmaking))
+{
+    matchmaking.StartMatch();
+}
+```
+
 ### Source-Generated Singleton Accessor
 
 Applying [[Source Generation|Source-Generation]]'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
 
+```csharp
+[GenerateSingleton]
+public partial class MatchmakingService : IService
+{
+    // ...
+}
+
+// Elsewhere:
+MatchmakingService.Instance.StartMatch();
+```
+
 ### `ServiceRef<T>`
 
 A cached wrapper around the same lookup: `ServiceRef<T>.Instance` and `ServiceRef<T>.TryGetInstance(out T instance)`. The first access resolves and caches the instance; later accesses return the cached value directly instead of hitting the locator again. The cache clears itself automatically whenever the App deinitializes, so it never holds on to a stale instance across a reset or play mode sessions.
+
+```csharp
+MatchmakingService matchmaking = ServiceRef<MatchmakingService>.Instance;
+
+if (ServiceRef<MatchmakingService>.TryGetInstance(out MatchmakingService matchmaking))
+{
+    matchmaking.StartMatch();
+}
+```
 
 ## Custom Bindings
 
