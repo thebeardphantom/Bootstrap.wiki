@@ -2,13 +2,13 @@
 
 Bootstrap ships a small Roslyn source generator that cuts down on boilerplate for two specific things: singleton-style access to a service, and per-class loggers. Both are opt-in attributes you apply to your own classes.
 
-## Requirements
+# Requirements
 
 A class using either attribute must be declared `partial`. The generator adds a second declaration of the same type in a companion file, and C# requires every part of a partial type to agree on the `partial` modifier (and on accessibility, so in practice the class should be `public`).
 
 To use either attribute outside of Bootstrap's own code, the asmdef your class lives in needs a reference to `BeardPhantom.Bootstrap.SourceGenAttributes.dll`.
 
-## `[GenerateSingleton]`
+# `[GenerateSingleton]`
 
 Generates a static accessor for a service, so callers don't have to go through [Services](Services#writing-services)'s `App.Locate<T>()` directly. Underneath, the generated member is just a thin wrapper around `ServiceRef<T>.Instance`.
 
@@ -38,7 +38,7 @@ The attribute takes an optional `SingletonAccessors` flag to control which membe
 
 Both can be combined, e.g. `[GenerateSingleton(SingletonAccessors.Property | SingletonAccessors.OutMethod)]`, to generate both members on the same class.
 
-## `[GenerateLogger]`
+# `[GenerateLogger]`
 
 Generates a static, per-class `ILogger` field:
 
@@ -69,7 +69,7 @@ s_logger.ZLogInformation($"Match {matchId} started.");
 
 This attribute only does anything meaningful in an assembly that also references Bootstrap's ZLogger integration, since the generated field depends on `LogUtility` from that package.
 
-## Applying Both
+# Applying Both
 
 The two attributes are independent and commonly stacked on the same class:
 

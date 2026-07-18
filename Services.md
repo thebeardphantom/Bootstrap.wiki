@@ -1,10 +1,8 @@
-# Services
-
-## Writing Services
+# Writing Services
 
 A service is a plain C# class that implements `IService` and is added to a [Service List](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
 
-### The `IService` Interface
+## The `IService` Interface
 
 ```csharp
 public interface IService
@@ -20,7 +18,7 @@ That's the entire required contract. A service must also:
 
 `InitService` is where setup happens, but it should be limited to **self setup**: work that only touches this service's own state. Anything that depends on another service should be scheduled as **cooperative work** instead. See below for the distinction.
 
-### Optional Capability Interfaces
+## Optional Capability Interfaces
 
 A service can opt into additional behavior with these interfaces. These interfaces below already extend `IService`, so they're implemented instead of `IService`, not alongside it:
 
@@ -32,7 +30,7 @@ A service can opt into additional behavior with these interfaces. These interfac
 
 Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked when the App is quitting or resetting.
 
-### Self Setup vs. Cooperative Work
+## Self Setup vs. Cooperative Work
 
 `InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. Anything a service does inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
@@ -72,13 +70,13 @@ public class SaveDataService : IService
 
 `Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
 
-### Referencing Other Services
+## Referencing Other Services
 
 Services don't take constructor dependencies on each other. See [Accessing Services](#accessing-services) below for the ways to look one up instead.
 
 Looking up another service from inside `InitService` itself isn't safe, since that other service may not have run its own `InitService` yet. Do that lookup from cooperative work scheduled on `context.Scheduler` instead, where every service is guaranteed to be ready.
 
-## Accessing Services
+# Accessing Services
 
 Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [[Bootstrap Flow|Bootstrap-Flow]]'s Service Binding step. There are three ways to do that lookup:
 
@@ -90,29 +88,29 @@ A service is normally located by its own declared type. A service that implement
 
 None of these lookups succeed until the Service Binding step has completed. Looking one up any earlier, including from inside another service's own `InitService`, either throws (`Locate<T>()`) or fails (`TryLocate<T>()`, `TryGetInstance`).
 
-## Service Lists
+# Service Lists
 
 A **Service List** is the asset that actually declares which services exist. Everything else in Bootstrap (environments, [[Bootstrap Wizard|Bootstrap-Wizard]] setup, edit-mode tooling) ultimately points at one of these to know what to construct.
 
-### Creating a ServiceList asset
+## Creating a ServiceList asset
 
 **Assets > Create > Bootstrap > ServiceList**
 
 A Service List is just an ordered array of services. On its own it does nothing. It needs to be referenced somewhere before it's ever bootstrapped (see Where They're Used below).
 
-### Adding a Service
+## Adding a Service
 
 Each element in the list starts as an empty slot with a **Create new IService** button. Clicking it opens a searchable dropdown of every concrete type in the project that implements `IService`, grouped by namespace. Picking one creates an instance and shows its serialized fields inline, the same as any other Unity object. No scene objects or prefabs are involved. Everything lives directly in the asset.
 
 Because entries are added by type name rather than by dragging in a component, adding a new service to the project is as simple as [writing a class that implements `IService`](#writing-services). It then appears in the dropdown automatically.
 
-### Initialization Order
+## Initialization Order
 
 By default, services are initialized in the order they appear in the list. A service can override this by implementing `IServiceWithInitPriority`, which assigns it an explicit `InitPriority`; lower values run first. This is how, for example, a logging service can guarantee it comes online before every other service that might want to log during its own initialization.
 
 There's no dependency graph or attribute-based ordering. If a service depends on another being ready first, that's expressed by giving it a higher `InitPriority` than its dependency.
 
-### Where They're Used
+## Where They're Used
 
 A Service List isn't bootstrapped on its own. Something has to point at it:
 

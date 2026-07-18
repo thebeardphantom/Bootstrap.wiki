@@ -2,7 +2,7 @@
 
 This page traces exactly what happens from the moment you press Play in the editor through to a fully initialized game, and back again when you stop. It's the mechanism behind the second goal described on the [[Home]] page: hitting Play always runs the same flow and returns you to the scenes you were editing.
 
-## 1. Exiting Edit Mode
+# 1. Exiting Edit Mode
 
 When you hit the Play button, the Unity editor begins the process of exiting edit mode. This is where the Bootstrap flow begins.
 
@@ -14,7 +14,7 @@ Assuming it's on:
 3. `EditorSceneManager.playModeStartScene` is set to the bootstrap scene (the first valid entry in the project's Scenes in Build list). Unity will load this scene when entering play mode, regardless of the scenes you had open in edit mode.
 4. Every other currently open scene, along with your current object selection, is recorded and saved to `SessionState` alongside the resolved environment. `SessionState` survives the transition into Play mode, which is how the flow finds its way back to your original scenes later.
 
-## 2. Entering Play Mode
+# 2. Entering Play Mode
 
 The play mode bootstrap sequence starts from a `RuntimeInitializeOnLoadMethod` callback, the earliest point Unity offers to run code once a scene starts loading. This callback is what runs in a build too, just with a build-specific `AppInstance` in place of the editor's.
 
@@ -33,7 +33,7 @@ From there, an `AppInstance` is created and stepped through a fixed sequence of 
 
 See [[Services]] for what happens during service discovery, binding, and init in more detail.
 
-## 3. Getting Back to Your Scenes
+# 3. Getting Back to Your Scenes
 
 Restoring your original scenes and selection happens as part of the default post-bootstrap handler, which runs after every service has finished initializing.
 
@@ -44,7 +44,7 @@ This step is skipped entirely during Play mode test runs, so tests aren't distur
 
 If an environment supplies its own custom post-bootstrap handler, this restoration step doesn't happen automatically. A custom handler that wants scene/selection restoration needs to invoke it itself.
 
-## 4. Stopping Play Mode
+# 4. Stopping Play Mode
 
 Stopping Play mode happens in two steps:
 
@@ -53,14 +53,14 @@ Stopping Play mode happens in two steps:
 
 Unity itself is responsible for restoring your original scene setup when Play mode ends. That part isn't something Bootstrap needs to manage; it's native editor behavior independent of `playModeStartScene`, which only affects what loads when *entering* Play mode.
 
-## Notable Edge Cases
+# Notable Edge Cases
 
 - **Editor Flow disabled**, or **no environment resolves** for the active scene: Play mode starts on the active scene directly, with no redirect and no service bootstrap.
 - **No valid scene at the top of the Scenes in Build list**: same fallback as above; a warning is logged.
 - **Recompiling scripts** while an `AppInstance` is running forces Play mode to stop and tears down whatever instance was live, since the domain reload would otherwise leave it in an invalid state.
 - Bootstrap also exposes a manual reset (`App.Reset()`) that tears down and re-runs the same sequence on demand, without an actual Play mode transition.
 
-## Bootstrap flow in builds
+# Bootstrap flow in builds
 
 Everything above is editor-only up through step 1. In a standalone build there's no editor and no "exiting edit mode" step: the build's first scene already is the bootstrap scene, so there's nothing to redirect, and the environment used is the project's **Default Build Environment** instead of the Default Play Mode Environment. A build effectively starts at step 2.
 
