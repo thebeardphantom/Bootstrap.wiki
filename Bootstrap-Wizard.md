@@ -28,11 +28,11 @@ Creates a default **Environment** asset at `Assets/Bootstrap/Env_Default.asset`,
 
 It also maps the bootstrap scene itself to this environment, so pressing Play immediately has a valid environment to boot into.
 
-An environment doesn't hold services directly. Instead, it points to a [[Service List|Service-Lists]] asset (the actual set of services to construct and initialize) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can be mapped to different environments, so a project can boot a different set of services depending on context without duplicating the bootstrap flow itself.
+An environment doesn't hold services directly. Instead, it points to a [Service List](Services#service-lists) asset (the actual set of services to construct and initialize) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can be mapped to different environments, so a project can boot a different set of services depending on context without duplicating the bootstrap flow itself.
 
 ### Create Edit Mode Service List Asset
 
-Creates an empty [[Service List|Service-Lists]] asset at `Assets/Bootstrap/EditModeServices.asset` and assigns it to the project's **Edit Mode Services** setting.
+Creates an empty [Service List](Services#service-lists) asset at `Assets/Bootstrap/EditModeServices.asset` and assigns it to the project's **Edit Mode Services** setting.
 
 This list is separate from any environment. It's kept running in the background any time the editor is open and not in Play mode, independent of whichever scene or environment you're working with. This is the mechanism editor tooling (custom windows, inspectors, asset-processing helpers, etc.) can rely on to have services available without needing to press Play.
 

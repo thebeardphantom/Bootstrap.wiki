@@ -24,14 +24,14 @@ From there, an `AppInstance` is created and stepped through a fixed sequence of 
 |---|---|
 | `BootstrapHandlerDiscovery` | Determines which pre/post bootstrap handlers will run this session (the environment can supply its own; otherwise Bootstrap's defaults are used). |
 | `PreBootstrap` | Runs the pre-bootstrap handler, before any service exists. |
-| `ServiceDiscovery` | Clones the environment's [[Service List|Service-Lists]] asset and reads the it's entries, sorting them by init priority. |
+| `ServiceDiscovery` | Clones the environment's [Service List](Services#service-lists) asset and reads the it's entries, sorting them by init priority. |
 | `ServiceBinding` | Registers each service under its type (and any additional types it declares) so it can be located later. |
 | `ServiceInit` | Calls `InitService` on every service, in priority order. |
 | `AsyncTaskFlush` | Waits for any work services scheduled during init to finish. |
 | `PostBootstrap` | Runs the post-bootstrap handler, now that every service is live. |
 | `Ready` | Bootstrap is complete. |
 
-See [[Writing Services|Writing-Services]] and [[Service Lists|Service-Lists]] for what happens during service discovery, binding, and init in more detail.
+See [[Services]] for what happens during service discovery, binding, and init in more detail.
 
 ## 3. Getting Back to Your Scenes
 

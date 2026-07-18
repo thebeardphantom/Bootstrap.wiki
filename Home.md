@@ -18,8 +18,7 @@ Services are defined as assets, so game code never has to care whether one exist
 
 ## Guides
 - [[Bootstrap Wizard|Bootstrap-Wizard]]: one-time project setup for scaffolding the bootstrap scene, environment, and service lists
-- [[Service Lists|Service-Lists]]: how Service List assets are created and used
-- [[Writing Services|Writing-Services]]: how to implement a service
+- [[Services]]: how Service List assets are created and used, how to write a service, and every way to access one
 - [[Bootstrap Flow|Bootstrap-Flow]]: what happens from pressing Play through full game bootstrap, and back
 - [[Source Generation|Source-Generation]]: the `[GenerateSingleton]` and `[GenerateLogger]` attributes
 
