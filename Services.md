@@ -77,7 +77,7 @@ Looking up another service from inside `InitService` itself isn't safe, since th
 
 # Accessing Services
 
-Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [[Bootstrap Flow|Bootstrap-Flow]]'s Service Binding step. There are three ways to do that lookup.
+Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [Bootstrap Flow](Bootstrap-Flow)'s Service Binding step. There are three ways to do that lookup.
 
 ## Access Methods
 
@@ -96,7 +96,7 @@ if (App.TryLocate(out MatchmakingService matchmaking))
 
 ### Source-Generated Singleton Accessor
 
-Applying [[Source Generation|Source-Generation]]'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
+Applying [Source Generation](Source-Generation)'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
 
 ```csharp
 [GenerateSingleton]
@@ -132,7 +132,7 @@ None of these lookups succeed until the Service Binding step has completed. Look
 
 # Service Lists
 
-A **Service List** is the asset that actually declares which services exist. Everything else in Bootstrap (environments, [[Bootstrap Wizard|Bootstrap-Wizard]] setup, edit-mode tooling) ultimately points at one of these to know what to construct.
+A **Service List** is the asset that actually declares which services exist. Everything else in Bootstrap (environments, [Quick Start](Quick-Start) setup, edit-mode tooling) ultimately points at one of these to know what to construct.
 
 ## Creating a ServiceList asset
 
@@ -157,6 +157,6 @@ There's no dependency graph or attribute-based ordering. If a service depends on
 A Service List isn't bootstrapped on its own. Something has to point at it:
 
 - A **Bootstrap Environment Asset** references one Service List as its payload, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different Service Lists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile.
-- The project's **Edit Mode Services** setting (see [[Bootstrap Wizard|Bootstrap-Wizard]]) points at a standalone Service List that's bootstrapped continuously whenever the editor is open and not in play mode, independent of any environment.
+- The project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)) points at a standalone Service List that's bootstrapped continuously whenever the editor is open and not in play mode, independent of any environment.
 
 At runtime and in play mode, a Service List asset is never bootstrapped directly. It's cloned first, so every boot gets fresh service instances instead of mutating the asset on disk.

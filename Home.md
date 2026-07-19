@@ -17,11 +17,12 @@ Services are defined as assets, so game code never has to care whether one exist
 
 
 # Guides
-- [[Bootstrap Wizard|Bootstrap-Wizard]]: one-time project setup for scaffolding the bootstrap scene, environment, and service lists
-- [[Services]]: how Service List assets are created and used, how to write a service, and every way to access one
-- [[Bootstrap Flow|Bootstrap-Flow]]: what happens from pressing Play through full game bootstrap, and back
-- [[Source Generation|Source-Generation]]: the `[GenerateSingleton]` and `[GenerateLogger]` attributes
-- [[App and AppInstance|App]]: the static `App` entry point and the per-session `AppInstance` behind it
+- [Quick Start](Quick-Start): set up a new project and get your first service running
+- [Services](Services): how Service List assets are created and used, how to write a service, and every way to access one
+- [Bootstrap Flow](Bootstrap-Flow): what happens from pressing Play through full game bootstrap, and back
+- [Source Generation](Source-Generation): the `[GenerateSingleton]` and `[GenerateLogger]` attributes
+- [App and AppInstance](App): the static `App` entry point and the per-session `AppInstance` behind it
+- [Bootstrap Settings](Bootstrap-Settings): the Project Settings window, and how Project/User overrides work
 
 # License
 
@@ -31,3 +32,7 @@ MIT License.
 - [Repository](https://github.com/thebeardphantom/Bootstrap)
 - [Issues](https://github.com/thebeardphantom/Bootstrap/issues)
 - [Tags / Releases](https://github.com/thebeardphantom/Bootstrap/tags)
+
+# AI Usage Disclaimer
+
+AI was used to assist in generating this wiki and the codebase's code documentation. Both were iterated on by hand and reviewed for accuracy.

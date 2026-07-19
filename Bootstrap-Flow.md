@@ -1,12 +1,12 @@
 # The Play Mode Bootstrap Flow
 
-This page traces exactly what happens from the moment you press Play in the editor through to a fully initialized game, and back again when you stop. It's the mechanism behind the second goal described on the [[Home]] page: hitting Play always runs the same flow and returns you to the scenes you were editing.
+This page traces exactly what happens from the moment you press Play in the editor through to a fully initialized game, and back again when you stop. It's the mechanism behind the second goal described on the [Home](Home) page: hitting Play always runs the same flow and returns you to the scenes you were editing.
 
 # 1. Exiting Edit Mode
 
 When you hit the Play button, the Unity editor begins the process of exiting edit mode. This is where the Bootstrap flow begins.
 
-If the **Editor Flow Enabled** project setting is off, none of the following happens and play mode just starts on whatever scenes are loaded, with no bootstrap redirect at all.
+If the [Editor Flow Enabled](Bootstrap-Settings#available-settings) setting is off, none of the following happens and play mode just starts on whatever scenes are loaded, with no bootstrap redirect at all.
 
 Assuming it's on:
 1. Any unsaved untitled scene forces a save prompt. If you decline, play mode is cancelled outright.
@@ -31,7 +31,7 @@ From there, an `AppInstance` is created and stepped through a fixed sequence of 
 | `PostBootstrap` | Runs the post-bootstrap handler, now that every service is live. |
 | `Ready` | Bootstrap is complete. |
 
-See [[Services]] for what happens during service discovery, binding, and init in more detail.
+See [Services](Services) for what happens during service discovery, binding, and init in more detail.
 
 # 3. Getting Back to Your Scenes
 
