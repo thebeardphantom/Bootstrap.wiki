@@ -4,7 +4,11 @@
 
 [github.com/thebeardphantom/Bootstrap](https://github.com/thebeardphantom/Bootstrap) · MIT License · C#
 
----
+## AI Usage Disclaimer
+
+AI was used to assist in generating this wiki and the codebase's code documentation. Both were iterated on by hand, and heavily reviewed for accuracy. **AI was *not* used to write *any* code in the Bootstrap repository.**
+
+# About
 
 Bootstrap is a dependency injection and service locator framework for Unity. Time and time again developers hit the same issues in the Unity projects core architecture:
 
@@ -19,13 +23,16 @@ You can hit Play from whatever scenes you're editing and Bootstrap will run its 
 This library prioritizes features being documented in code, rather than on this wiki. This prevents information from getting out of sync with code changes.
 
 # Guides
-- [Concepts](Concepts): high-level details about the design and philosophy of Bootstrap.
 - [Quick Start](Quick-Start): set up a new project and get your first service running.
+- [Glossary](Glossary): a quick reference for the vocabulary used throughout this wiki.
+- [Philosophy](Philosophy): the core tenets Bootstrap is designed around.
 - [Services](Services): how to write a service, accessing services, and how Service List assets are created and used.
 - [App and AppInstance](App): the static `App` entry point and the per-session `AppInstance` behind it.
 - [Bootstrap Flow](Bootstrap-Flow): what happens from pressing Play through full game bootstrap, and back.
 - [Source Generation](Source-Generation): the `[GenerateSingleton]` and `[GenerateLogger]` attributes.
 - [Bootstrap Settings](Bootstrap-Settings): the Project Settings window, and how Project/User overrides work.
+- [Bootstrap Handlers](Bootstrap-Handlers): hooking into pre/post bootstrap, and the built-in handlers for Play mode, builds, and Addressables.
+- [Bootstrap Status Window](Bootstrap-Status-Window): a read-only view of whatever `AppInstance` is currently running.
 
 # License
 
@@ -35,7 +42,3 @@ MIT License.
 - [Repository](https://github.com/thebeardphantom/Bootstrap)
 - [Issues](https://github.com/thebeardphantom/Bootstrap/issues)
 - [Tags / Releases](https://github.com/thebeardphantom/Bootstrap/tags)
-
-# AI Usage Disclaimer
-
-AI was used to assist in generating this wiki and the codebase's code documentation. Both were iterated on by hand and reviewed for accuracy.
