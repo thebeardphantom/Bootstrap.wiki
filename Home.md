@@ -6,7 +6,7 @@
 
 ## AI Usage Disclaimer
 
-Bootstrap was entirely undocumented for the vast majority of its history. A library like this lives or dies based on the thoroughness and quality of its documentation. To assist with the massive task of building a detailed foundation for documentation with full coverage, **AI was utilized in generating this wiki, as well as the XML code documentation**. Both were iterated on and heavily reviewed by a human author for accuracy and clarity, and will continue to be. AI usage for Bootstrap's documentation will be temporary, as once documentation reaches full coverage, and the quality and coverage bars have been established, further upkeep will become vastly easier.
+Bootstrap was entirely undocumented for the vast majority of its history. A library like this lives or dies based on the thoroughness and quality of its documentation. To assist with the massive task of building a detailed foundation for documentation with full coverage, **AI was utilized in generating this wiki, as well as the XML code documentation**. Both were iterated on and heavily reviewed by a human author for accuracy and clarity, and will continue to be. AI usage for Bootstrap's documentation will be temporary, as once documentation reaches full coverage, and the quality and coverage bars have been established, further upkeep by human authors will become vastly easier.
 
 **AI was *not* used to generate *any* code in the Bootstrap repository, nor any part of this disclaimer.**
 
