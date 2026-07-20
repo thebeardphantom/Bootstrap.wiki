@@ -2,6 +2,8 @@
 
 A read-only view into whatever `AppInstance` is currently running, in edit mode or play mode. It doesn't have any controls, it's a status window, not a control panel.
 
+<img width="597" height="407" alt="image" src="https://github.com/user-attachments/assets/e322b8a1-cf2a-4c1a-987d-010357056bab" />
+
 ## What It Shows
 
 **App**
