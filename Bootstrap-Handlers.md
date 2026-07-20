@@ -1,6 +1,4 @@
-# Pre/Post Bootstrap Handlers
-
-Handlers are how you hook into the two edges of the [Bootstrap Flow](Bootstrap-Flow): once right before any service is created, and once right after every service has finished initializing.
+Bootstrap handlers are how you hook into the two edges of the [Bootstrap Flow](Bootstrap-Flow): once right before any service is created, and once right after every service has finished initializing.
 
 ## The Interfaces
 

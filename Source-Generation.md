@@ -1,5 +1,3 @@
-# Source Generation
-
 Bootstrap ships a small Roslyn source generator that cuts down on boilerplate for two specific things: singleton-style access to a service, and per-class loggers. Both are opt-in attributes you apply to your own classes.
 
 # Requirements

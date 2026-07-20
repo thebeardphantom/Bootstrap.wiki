@@ -1,5 +1,3 @@
-# Glossary
-
 A quick reference for the vocabulary used throughout this wiki. Each term links to the page with the full detail.
 
 # App

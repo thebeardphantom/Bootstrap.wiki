@@ -1,5 +1,3 @@
-# Bootstrap Status Window
-
 **Window > General > Bootstrap Status Window**
 
 A read-only view into whatever `AppInstance` is currently running, in edit mode or play mode. It doesn't have any controls, it's a status window, not a control panel.
