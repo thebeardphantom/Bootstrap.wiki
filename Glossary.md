@@ -26,7 +26,7 @@ A standalone Service List that stays bootstrapped any time the editor is open an
 
 # Environment
 
-A named configuration that points at one [Service List](#service-list) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can each be mapped to a different environment. See [Where They're Used](Services#where-theyre-used) and [Bootstrap Settings](Bootstrap-Settings).
+A named configuration that points at one [Service List](#service-list) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can each be mapped to a different environment. See [Environments](Environments).
 
 # Live Service
 

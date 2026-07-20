@@ -12,7 +12,7 @@ If the [Editor Flow Enabled](Bootstrap-Settings#available-settings) setting is o
 
 Assuming it's on:
 1. Any unsaved untitled scene forces a save prompt. If you decline, play mode is cancelled outright.
-2. Bootstrap resolves which environment to boot: it checks whether the active scene has a specific environment mapped to it, and falls back to the project's **Default Play Mode Environment** if not. If neither resolves to anything, setup stops here and play mode starts on the active scene unchanged.
+2. Bootstrap resolves which [environment](Environments) to boot: the currently **Selected Environment** wins if one is set, otherwise it checks whether the active scene has a specific environment mapped to it, and falls back to the project's **Default Play Mode Environment** if not. If none of these resolves to anything, setup stops here and play mode starts on the active scene unchanged. See [Choosing an Environment](Environments#choosing-an-environment) for the full precedence.
 3. `EditorSceneManager.playModeStartScene` is set to the bootstrap scene (the first valid entry in the project's Scenes in Build list). Unity will load this scene when entering play mode, regardless of the scenes you had open in edit mode.
 4. Every other currently open scene, along with your current object selection, is recorded and saved to `SessionState` alongside the resolved environment. `SessionState` survives the transition into play mode, which is how the flow finds its way back to your original scenes later.
 

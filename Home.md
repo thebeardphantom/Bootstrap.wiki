@@ -8,7 +8,7 @@
 
 Bootstrap was entirely undocumented for the vast majority of its history. A library like this lives or dies based on the thoroughness and quality of its documentation. To assist with the massive task of building a detailed foundation for documentation with full coverage, **AI was utilized in generating this wiki, as well as the XML code documentation**. Both were iterated on and heavily reviewed by a human author for accuracy and clarity, and will continue to be. AI usage for Bootstrap's documentation will be temporary, as once documentation reaches full coverage, and the quality and coverage bars have been established, further upkeep will become vastly easier.
 
-**AI was *not* used to write *any* code in the Bootstrap repository, nor any part of this disclaimer.**
+**AI was *not* used to generate *any* code in the Bootstrap repository, nor any part of this disclaimer.**
 
 # About
 
@@ -29,12 +29,13 @@ This library prioritizes features being documented in code, rather than on this 
 - [Glossary](Glossary): a quick reference for the vocabulary used throughout this wiki.
 - [Philosophy](Philosophy): the core tenets Bootstrap is designed around.
 - [Services](Services): how to write a service, accessing services, and how Service List assets are created and used.
+- [Environments](Environments): what an environment is, how it's created, and how one gets chosen for play mode or a build.
 - [App and AppInstance](App): the static `App` entry point and the per-session `AppInstance` behind it.
 - [Bootstrap Flow](Bootstrap-Flow): what happens from pressing Play through full game bootstrap, and back.
 - [Source Generation](Source-Generation): the `[GenerateSingleton]` and `[GenerateLogger]` attributes.
-- [Bootstrap Settings](Bootstrap-Settings): the Project Settings window, and how Project/User overrides work.
+- [Bootstrap Settings](Bootstrap-Settings): the Project and User setting scopes, and how overrides resolve.
 - [Bootstrap Handlers](Bootstrap-Handlers): hooking into pre/post bootstrap, and the built-in handlers for Play mode, builds, and Addressables.
-- [Bootstrap Status Window](Bootstrap-Status-Window): a read-only view of whatever `AppInstance` is currently running.
+- [Editor Windows](Editor-Windows): the Bootstrap Wizard, Settings window, main toolbar dropdown, and Status window.
 
 # License
 

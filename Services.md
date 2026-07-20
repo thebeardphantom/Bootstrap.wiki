@@ -156,7 +156,7 @@ There's no dependency graph or attribute-based ordering. If a service depends on
 
 A Service List isn't bootstrapped on its own. Something has to point at it:
 
-- A **Bootstrap Environment Asset** references one Service List as its payload, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different Service Lists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile.
+- An [Environment](Environments) references one Service List as its payload, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different Service Lists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile.
 - The project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)) points at a standalone Service List that's bootstrapped continuously whenever the editor is open and not in play mode, independent of any environment.
 
 At runtime and in play mode, a Service List asset is never bootstrapped directly. It's cloned first, so every boot gets fresh service instances instead of mutating the asset on disk.
