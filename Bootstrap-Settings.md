@@ -6,7 +6,13 @@ This is where the pieces referenced elsewhere in the wiki, the default environme
 
 ## Project vs. User
 
-The settings window has two tabs: **Project** and **User**.
+The settings window has two tabs: **Project**
+
+<img width="655" height="341" alt="image" src="https://github.com/user-attachments/assets/16a4b5df-610a-4e09-b282-f732a5516a80" />
+
+and **User**.
+
+<img width="657" height="373" alt="image" src="https://github.com/user-attachments/assets/47cf8771-45a3-45f3-834c-d7c3de3730ca" />
 
 - **Project** is the shared baseline. It's saved to `ProjectSettings/BootstrapProjectSettings.asset`, so it's committed to source control and applies to everyone on the project by default.
 - **User** is per-machine. It's saved to `UserSettings/BootstrapUserSettings.asset`, which falls under Unity's default `.gitignore` rule for the `UserSettings/` folder, so it never gets committed and never affects anyone else.
