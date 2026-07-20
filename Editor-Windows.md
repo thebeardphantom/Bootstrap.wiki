@@ -41,7 +41,7 @@ The User tab is also where the currently [Selected Environment](Environments#cho
 
 You can enable the Main Toolbar Dropdown by context-clicking on the main toolbar and enabling **Bootstrap > Options**.
 
-<img width="359" height="219" alt="image" src="https://github.com/user-attachments/assets/16025c39-2d50-462b-b6d0-895baf6bada6" />
+<img width="587" height="268" alt="image" src="https://github.com/user-attachments/assets/89045060-1dfc-4ef4-bc30-903d0762f831" />
 
 The **🥾Bootstrap** dropdown to the main editor toolbar will now be visible, centered next to the Play Mode Controls by default.
 
