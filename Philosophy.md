@@ -10,7 +10,7 @@ The same idea shows up in how services are found. DI libraries are great, but ar
 
 # Transparent Entry into Play Mode
 
-Clicking Play should never require you to think about bootstrapping at all. You shouldn't need to remember to open a specific scene first, and you shouldn't need to build (and then maintain) a debug menu just to get back to the scene you were actually working on. This is a commonly accepted notion of the reality of working on Unity projects, and the goal of this library is to prove that notion as untrue.
+Clicking Play should never require you to think about bootstrapping at all. You shouldn't need to remember to open a specific scene first, and you shouldn't need to build (and then maintain) a debug menu just to get back to the scene you were actually working on. This is a commonly accepted notion of the reality of working on Unity projects, and the goal of this library is to prove that reality as unnecessary.
 
 The [Bootstrap Flow](Bootstrap-Flow) means that clicking Play always redirects through the same bootstrap scene, initializes the same way regardless of what you had open, and then hands you back your original scenes and selection automatically. This flow is the default, while providing the option to easily bypass all of it when necessary.
 
