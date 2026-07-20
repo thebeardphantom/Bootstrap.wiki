@@ -78,7 +78,7 @@ The two attributes are independent and commonly stacked on the same class:
 [GenerateLogger]
 public partial class MatchmakingService : IService
 {
-    public void InitService(BootstrapContext context)
+    void IService.InitService(BootstrapContext context)
     {
         s_logger.ZLogInformation($"{nameof(MatchmakingService)} initialized.");
     }

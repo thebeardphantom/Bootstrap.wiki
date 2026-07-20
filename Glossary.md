@@ -4,7 +4,11 @@ A quick reference for the vocabulary used throughout this wiki. Each term links 
 
 # App
 
-The static entry point. Holds the one currently running [AppInstance](#appinstance) and exposes the operations that don't belong on the instance itself, like locating a service or resetting. See [App](App).
+The static core of Bootstrap. Holds the one currently running [`AppInstance`](#appinstance) and exposes the operations that don't belong on the instance itself, like locating a service or resetting. See [App](App).
+
+# App Session
+
+Represents the entire lifetime of an [`AppInstance`](#appinstance).
 
 # AppInstance
 
@@ -26,13 +30,17 @@ A standalone Service List that stays bootstrapped any time the editor is open an
 
 A named configuration that points at one [Service List](#service-list) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can each be mapped to a different environment. See [Where They're Used](Services#where-theyre-used) and [Bootstrap Settings](Bootstrap-Settings).
 
+# Live Service
+
+An instance of a service that belongs to the `ServiceLocator` on the current `AppInstance`.
+
+# Runtime
+
+Shorthand for play mode in the editor or anytime during a built player's application lifecycle. Basically anytime that isn't during edit mode in the editor.
+
 # Service
 
 A plain C# class implementing `IService`, added to a Service List. The basic unit of functionality Bootstrap wires up and initializes. See [Writing Services](Services#writing-services).
-
-## Live Service
-
-An instance of a service that belongs to the `ServiceLocator` on the current `AppInstance`.
 
 # Service List
 

@@ -28,7 +28,7 @@ public class SaveDataService : IService
 {
     private Dictionary<string, SaveSlot> _slots;
 
-    public void InitService(BootstrapContext context)
+    void IService.InitService(BootstrapContext context)
     {
         // Self setup: only touches this service's own state, safe to run immediately.
         _slots = new Dictionary<string, SaveSlot>();
