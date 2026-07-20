@@ -39,11 +39,15 @@ The User tab is also where the currently [Selected Environment](Environments#cho
 
 *(Unity 6000.3 and newer)*
 
+You can enable the Main Toolbar Dropdown by context-clicking on the main toolbar and enabling **Bootstrap > Options**.
+
 <img width="359" height="219" alt="image" src="https://github.com/user-attachments/assets/16025c39-2d50-462b-b6d0-895baf6bada6" />
+
+The **🥾Bootstrap** dropdown to the main editor toolbar will now be visible, centered next to the Play Mode Controls by default.
 
 <img width="390" height="139" alt="image" src="https://github.com/user-attachments/assets/ac7796a7-3404-4662-8aa1-d7286afbf843" />
 
-Bootstrap adds a **🥾Bootstrap** dropdown to the main editor toolbar, with three items:
+It contains three items:
 
 - **Flow Enabled**: toggles the **Editor Flow Enabled** setting (see [Bootstrap Settings](Bootstrap-Settings)). Toggling it here sets a User-scope override, the same as checking its box on the settings window's User tab would.
 - **Status Window**: opens the [Bootstrap Status Window](#bootstrap-status-window).
