@@ -4,6 +4,8 @@
 
 This creates a bootstrap scene wired into your build settings, a default environment already set as both your Default Play Mode Environment and Default Build Environment (see [Bootstrap Settings](Bootstrap-Settings)), and an Edit Mode Services list.
 
+<img width="393" height="333" alt="image" src="https://github.com/user-attachments/assets/eb18411f-5452-4c5c-b97a-6fd65410cec9" />
+
 # 2. Add Your First Service
 
 The default environment the wizard created doesn't come with a Service List assigned yet. Create one (**Assets > Create > Bootstrap > ServiceList**) and assign it to the environment's Service List field.
