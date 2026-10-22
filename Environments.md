@@ -1,12 +1,14 @@
-An **Environment** is a named configuration that bundles one [ServiceList](Services#servicelists) with optional overrides for the [Bootstrap Handlers](Bootstrap-Handlers) that run around it. It's the piece that actually gets bootstrapped in play mode or in a build. Different scenes, platforms, or build profiles can each be mapped to a different environment, which is how a single project can boot a different set of services depending on context, without touching any code. You can create an environment via:
+An **Environment** is a named configuration that bundles one [ServiceList](Services#servicelists) with optional overrides for the [Bootstrap Handlers](Bootstrap-Handlers) that run around it. Different scenes, platforms, or build profiles can each be mapped to a different environment, which is how a single project can boot a different set of services depending on context, without touching any code. Multiple environments can share the same ServiceList. You can create an environment via:
 
 **Assets > Create > Bootstrap > Environment Asset**
 
-Multiple environments can share the same ServiceList. Nothing is merged between environments, so picking a different one swaps both its ServiceList and its handlers.
+# Environment Selection
 
-# Choosing an Environment
+Bootstrap picks one environment per session:
 
-## Entering Play Mode
+## Play Mode in the Editor
+
+The selected environment is decided in the following order:
 
 1. The environment mapped to the active scene, set with the **Bootstrap Environment** field in a scene asset's inspector.
 2. Otherwise, the project's **Default Play Mode Environment** (see [Bootstrap Settings](Bootstrap-Settings)).
