@@ -1,6 +1,6 @@
 # The Runtime Bootstrap Flow
 
-This section will describe exactly what happens from beginning to end during [runtime](Glossary#Runtime). In the editor this is from the moment you press Play in the editor through to a fully initialized game, and back again when you stop. In a build it's from the moment the executable starts to when it quits (or after the AppInstance has been reset). There's more common behavior than context-specific behavior between play mode and a player build, so they will both be described together. The differences are more easily understood by referring to the [diagram](#diagram).
+This section will describe exactly what happens from beginning to end during [runtime](Glossary#runtime). In the editor this is from the moment you press Play in the editor through to a fully initialized game, and back again when you stop. In a build it's from the moment the executable starts to when it quits (or after the AppInstance has been reset). There's more common behavior than context-specific behavior between play mode and a player build, so they will both be described together. The differences are more easily understood by referring to the [diagram](#diagram).
 
 **Note that parts of this page describe what happens using the *default*, built-in implementations of `IPreBootstrapHandler` and `IPostBootstrapHandler`.**
 
@@ -8,7 +8,7 @@ This section will describe exactly what happens from beginning to end during [ru
 
 When you hit the Play button, the Unity editor begins the process of exiting edit mode. This is where the editor's Bootstrap flow begins.
 
-If the [Editor Flow Enabled](Bootstrap-Settings#available-settings) setting is off, none of the following happens and play mode just starts on whatever scenes are loaded, with no bootstrap redirect at all.
+If the [Editor Flow Enabled](Bootstrap-Settings) setting is off, none of the following happens and play mode just starts on whatever scenes are loaded, with no bootstrap redirect at all.
 
 Assuming it's on:
 1. Any unsaved untitled scene forces a save prompt. If you decline, play mode is cancelled outright.
@@ -18,7 +18,7 @@ Assuming it's on:
 
 ## 2. `RuntimeEntryPoint`
 
-The [runtime](Glossary#Runtime) bootstrap sequence starts from a method called `RuntimeEntryPoint`. This utilizes `RuntimeInitializeOnLoadMethod`, and executes at the earliest point Unity offers to run code the application has loaded.
+The [runtime](Glossary#runtime) bootstrap sequence starts from a method called `RuntimeEntryPoint`. This utilizes `RuntimeInitializeOnLoadMethod`, and executes at the earliest point Unity offers to run code the application has loaded.
 
 From there, an `AppInstance` is created and stepped through a fixed sequence of states:
 
@@ -128,7 +128,7 @@ graph TD
 
 # Edit Mode Bootstrapping
 
-Separately from the runtime flow above, an `EditModeAppInstance` bootstraps any time the editor is open and not in Play mode. It's what keeps the [Edit Mode Services](Bootstrap-Settings#available-settings) list running in the background for editor tooling, and it's considerably simpler: there's no environment, no `IPreBootstrapHandler`/`IPostBootstrapHandler`, and no `BootstrapHandlerDiscovery`/`PreBootstrap`/`AsyncTaskFlush`/`PostBootstrap` steps.
+Separately from the runtime flow above, an `EditModeAppInstance` bootstraps any time the editor is open and not in Play mode. It's what keeps the [Edit Mode Services](Bootstrap-Settings) list running in the background for editor tooling, and it's considerably simpler: there's no environment, no `IPreBootstrapHandler`/`IPostBootstrapHandler`, and no `BootstrapHandlerDiscovery`/`PreBootstrap`/`AsyncTaskFlush`/`PostBootstrap` steps.
 
 One major reason for its simplicity is the lack of control over the edit mode application lifecycle we have as Unity users. The runtime flow effectively sandboxes gameplay code via utilization of a bootstrap scene at index 0 and `RuntimeInitializeOnLoad`. There are very few similar and reliable mechanisms available to us in edit mode. This means no async initialization is possible and user code will execute immediately when edit mode begins, so initialization must be synchronous to minimize exceptions, errors, and invalid state from out-of-order operations.
 

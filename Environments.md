@@ -40,4 +40,4 @@ If an environment supplies a Pre or Post Bootstrap Handler, it replaces the plat
 
 # Edit Mode
 
-Edit mode itself (as opposed to play mode) has no concept of an environment at all. It bootstraps the standalone [Edit Mode Services](Bootstrap-Settings#available-settings) list instead, independent of anything described on this page. See [Edit Mode Bootstrapping](Bootstrap-Flow#edit-mode-bootstrapping).
+Edit mode itself (as opposed to play mode) has no concept of an environment at all. It bootstraps the standalone [Edit Mode Services](Bootstrap-Settings) list instead, independent of anything described on this page. See [Edit Mode Bootstrapping](Bootstrap-Flow#edit-mode-bootstrapping).

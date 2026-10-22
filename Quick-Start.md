@@ -21,5 +21,5 @@ That's it. Hit Play from whatever scene you're working in. Bootstrap runs the fl
 - [Bootstrap Settings](Bootstrap-Settings): edit mode services, default environments, and the Project/User override system
 - [Bootstrap Flow](Bootstrap-Flow): exactly what happens between pressing Play and your game running
 - [Source Generation](Source-Generation): cutting down boilerplate with `[GenerateSingleton]` and `[GenerateLogger]`
-- [App and AppInstance](App): the static entry point and the object behind a running session
+- [App and AppInstance](App-and-AppInstance): the static entry point and the object behind a running session
 - [Editor Windows](Editor-Windows): the Bootstrap Wizard, Settings window, main toolbar dropdown, and Status window

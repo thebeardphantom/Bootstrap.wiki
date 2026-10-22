@@ -28,7 +28,7 @@ If an environment doesn't supply its own handler, one of these runs instead, dep
 
 | Context | Handler | Behavior |
 |---|---|---|
-| Editor Play mode | `PlayModeBootstrapHandler` | Pre-bootstrap stashes the saved edit mode scene/selection snapshot onto the context. Post-bootstrap reloads those scenes and restores selection, as described in [Getting Back to Your Scenes](Bootstrap-Flow#3-getting-back-to-your-scenes). |
+| Editor Play mode | `PlayModeBootstrapHandler` | Pre-bootstrap stashes the saved edit mode scene/selection snapshot onto the context. Post-bootstrap reloads those scenes and restores selection, as described in [Post Bootstrapping](Bootstrap-Flow#3-post-bootstrapping). |
 | Build | `BuildBootstrapHandler` | Pre-bootstrap does nothing. Post-bootstrap loads the scene at build index 1 (skipped during test runs). |
 
 Both are singletons (`PlayModeBootstrapHandler.Instance`, `BuildBootstrapHandler.Instance`) used for both the pre and post slots. You can also use `AppInstance.GetDefaultBootstrapHandlers` to get access to instances of the default implementations for your given execution environment (editor vs player build).

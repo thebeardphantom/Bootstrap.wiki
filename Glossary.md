@@ -2,7 +2,7 @@ A quick reference for the vocabulary used throughout this wiki. Each term links 
 
 # App
 
-The static core of Bootstrap. Holds the one currently running [`AppInstance`](#appinstance) and exposes the operations that don't belong on the instance itself, like locating a service or resetting. See [App](App).
+The static core of Bootstrap. Holds the one currently running [`AppInstance`](#appinstance) and exposes the operations that don't belong on the instance itself, like locating a service or resetting. See [App](App-and-AppInstance#app).
 
 # App Session
 
@@ -10,7 +10,7 @@ Represents the entire lifetime of an [`AppInstance`](#appinstance).
 
 # AppInstance
 
-The stateful object behind a single running session: its services, its task scheduler, and its current lifecycle state. Only one exists at a time, and it's what `App` holds a reference to. See [App and AppInstance](App).
+The stateful object behind a single running session: its services, its task scheduler, and its current lifecycle state. Only one exists at a time, and it's what `App` holds a reference to. See [App and AppInstance](App-and-AppInstance#appinstance).
 
 # Bootstrap Flow
 
@@ -50,4 +50,4 @@ The per-session container that resolves a service by type once it's been bootstr
 
 # Task Scheduler
 
-A per-session queue for cooperative work: anything a service needs to do that depends on another service being ready first. See [Self Setup vs. Cooperative Work](Services#self-setup-vs-cooperative-work).
+A per-session queue for cooperative work: anything a service needs to do that depends on another service being ready first. See [Self Setup and Cooperative Work](Services#self-setup-and-cooperative-work).
