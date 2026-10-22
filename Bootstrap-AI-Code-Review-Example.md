@@ -1,6 +1,6 @@
-Code review · Packages/ and Ext/
-
 # Bootstrap AI Code Review Example (6.29.0)
+
+Code review · Packages/ and Ext/
 
 Eighth pass, at `3ece557` plus the uncommitted source generator work. The two new commits bump the package to 6.29.0 and reformat the generator projects, with no behavior change. The working tree converts the generator to `IIncrementalGenerator`, and the shipped generator DLL matches a Release build of that working tree.
 
