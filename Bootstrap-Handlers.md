@@ -18,7 +18,7 @@ public interface IPostBootstrapHandler
 
 ## Assigning a Custom Handler
 
-An [Environment](Environments#creating-an-environment) has a `PreBootstrapHandler` and a `PostBootstrapHandler` field, each a polymorphic `[SerializeReference]` you assign the same way you add a service to a [ServiceList](Services#adding-a-service), by picking a concrete type implementing the interface from a dropdown.
+An [Environment](Environments) has a `PreBootstrapHandler` and a `PostBootstrapHandler` field, each a polymorphic `[SerializeReference]` you assign the same way you add a service to a [ServiceList](Services#adding-a-service), by picking a concrete type implementing the interface from a dropdown.
 
 Setting one of these fields replaces the platform default for that slot entirely, it doesn't run alongside it. If you assign a custom `PostBootstrapHandler` and still want the default behavior (like restoring your edit mode scenes), your handler has to call into that behavior itself. See the example below.
 

@@ -1,5 +1,3 @@
-# Writing Services
-
 A service is a **plain C# class** that is added to a [ServiceList](#servicelists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
 
 ```csharp
