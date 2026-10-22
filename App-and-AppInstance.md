@@ -1,12 +1,6 @@
 # App
 
-`App` is Bootstrap's static entry point. It holds the one currently running `AppInstance` and exposes the handful of static operations that don't belong on the instance itself: getting the current instance, locating a service without going through `ServiceRef<T>` first, resetting the app, and a couple of editor-only lifecycle hooks.
-
-It's split across two files: `App.cs`, which is cross-platform, and `App.Editor.cs`, which only compiles in the editor and drives the transitions covered in [Bootstrap Flow](Bootstrap-Flow).
-
-## Locating Services
-
-`App.Locate<T>()` and `App.TryLocate<T>()` are shortcuts for `App.Instance.Locate<T>()`/`App.Instance.TryLocate<T>()`. See [Services](Services) for the full set of ways to access a service.
+`App` is Bootstrap's static entry point. It holds the one currently running `AppInstance` and exposes the handful of static operations that don't belong on the instance itself.
 
 ## Extensions
 
