@@ -42,10 +42,6 @@ This library prioritizes features being documented in code, rather than on this 
 - [Bootstrap Handlers](Bootstrap-Handlers): hooking into pre/post bootstrap, and the built-in handlers for Play mode, builds, and Addressables.
 - [Editor Windows](Editor-Windows): the Bootstrap Wizard, Settings window, main toolbar dropdown, and Status window.
 
-# License
-
-MIT License.
-
 # Links
 - [Repository](https://github.com/thebeardphantom/Bootstrap)
 - [Issues](https://github.com/thebeardphantom/Bootstrap/issues)

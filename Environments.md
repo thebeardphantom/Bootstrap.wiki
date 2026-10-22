@@ -2,40 +2,21 @@ An **Environment** is a named configuration that bundles one [ServiceList](Servi
 
 **Assets > Create > Bootstrap > Environment Asset**
 
-A `BootstrapEnvironmentAsset` exposes three fields:
-
-- **Service List Asset** — the [ServiceList](Services#servicelists) this environment bootstraps. An environment with no ServiceList assigned, or one whose list has zero entries, is a no-op.
-- **Pre Bootstrap Handler** / **Post Bootstrap Handler** — optional per-environment overrides for the two [Bootstrap Handlers](Bootstrap-Handlers), assigned the same polymorphic-dropdown way you add a service to a ServiceList.
-
-Multiple environments can point at the same ServiceList, or each have their own. There's no partial-override or merge behavior between environments; picking a different one swaps the whole ServiceList and handler pair wholesale.
-
-An environment asset on disk is never bootstrapped directly. The moment it's selected for a session, it's cloned along with its ServiceList, so the project asset itself is never mutated by a play session or a build.
+Multiple environments can share the same ServiceList. Nothing is merged between environments, so picking a different one swaps both its ServiceList and its handlers.
 
 # Choosing an Environment
 
-Which environment actually runs depends on context.
-
 ## Entering Play Mode
 
-1. The environment currently selected in the [Bootstrap Settings Window](Editor-Windows#bootstrap-settings-window)'s User tab, if one is set.
-2. Otherwise, the environment mapped to the active scene. Every Scene asset's inspector gains a **Bootstrap Environment** field for exactly this.
-3. Otherwise, the project's **Default Play Mode Environment** (see [Bootstrap Settings](Bootstrap-Settings)).
-4. If none of these resolve to anything, play mode starts on the active scene directly, with no redirect and no service bootstrap.
-
-This resolution happens once, at the moment you press Play. See [Bootstrap Flow](Bootstrap-Flow#1-exiting-edit-mode-editor-only) for how the resolved environment carries through the rest of the flow.
+1. The environment mapped to the active scene, set with the **Bootstrap Environment** field in a scene asset's inspector.
+2. Otherwise, the project's **Default Play Mode Environment** (see [Bootstrap Settings](Bootstrap-Settings)).
+3. If neither is set, play mode starts on your open scenes with no services.
 
 ## Builds
 
-A build's environment is set from a **Bootstrap Environment** field on either the newer Build Profile window or the classic Build Settings window. Bootstrap packs the resolved environment into the player's preloaded assets before compiling, then strips it back out again once the build finishes, so it doesn't linger in your project's Player Settings.
+A build's environment is set with the **Bootstrap Environment** field in the Build Profiles window.
 
-1. If the active Build Profile has an environment mapped, that one is used.
-2. Otherwise, the classic per-platform mapping for the current build target is used.
-3. If neither resolves, no environment ships with the build, and a warning is logged.
-
-# Handler Overrides
-
-If an environment supplies a Pre or Post Bootstrap Handler, it replaces the platform default for that slot entirely, it doesn't run alongside it. See [Bootstrap Handlers](Bootstrap-Handlers#default-handlers) for what runs when an environment doesn't supply its own.
-
-# Edit Mode
-
-Edit mode itself (as opposed to play mode) has no concept of an environment at all. It bootstraps the standalone [Edit Mode Services](Bootstrap-Settings) list instead, independent of anything described on this page. See [Edit Mode Bootstrapping](Bootstrap-Flow#edit-mode-bootstrapping).
+1. If the active build profile has an environment set, that one is used.
+2. Otherwise, the environment set for the build's platform.
+3. Otherwise, the project's **Default Build Environment**.
+4. If none of these is set, the build ships without an environment and a warning is logged.

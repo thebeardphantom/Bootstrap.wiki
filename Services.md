@@ -1,4 +1,4 @@
-A service is a **plain C# class** that is added to a [ServiceList](#servicelists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
+A service is a **plain C# class** that is added to a [ServiceList](#servicelists) asset. This page covers what's required to write one, how to access services, and how ServiceLists work.
 
 ```csharp
 public interface IService
@@ -14,11 +14,9 @@ A service must:
 - Be decorated with the `[System.Serializable]` attribute.
 - Implement `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)).
 
-`InitService` is where setup happens, but should be limited to **self setup**: work that only touches that service's own state. Anything that depends on another service should be scheduled as **cooperative work** during `InitService`, instead. This is covered in the next section.
-
 ## Self Setup and Cooperative Work
 
-Anything a service does immediately inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
+Anything a service does immediately inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet. Locating another service from `InitService` fails: `Locate<T>()` and the generated `Instance` property throw, and `TryLocate<T>()` returns `false`.
 
 Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler.Schedule(...)` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-bootstrapping)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
@@ -38,7 +36,7 @@ public class SaveDataService : IService
         context.Scheduler.Schedule(LoadSlotsFromDiskAsync);
     }
 
-    private async Awaitable LoadSlotsFromDiskAsync()
+    private async Awaitable LoadSlotsFromDiskAsync(CancellationToken cancellationToken)
     {
         // FileIOService is another service, so it's only safe to look up
         // and use here, not from InitService.
@@ -54,8 +52,6 @@ public class SaveDataService : IService
 }
 ```
 
-`InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. 
-
 `Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
 
 ## Optional Capability Interfaces
@@ -70,33 +66,24 @@ A service can opt into additional behavior with these interfaces. These interfac
 
 Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked automatically when the [AppInstance](App-and-AppInstance#appinstance) is quitting or resetting. This happens in reverse initialization order (services initialized *last* are disposed *first*).
 
-
-## Referencing Other Services
-
-Services don't take constructor dependencies on each other. The Bootstrap library intentionally avoids inversion of control design. See the next section for ways to locate a Service.
-
-Looking up another service from inside `InitService` itself isn't safe, since that other Service may not have run its own `InitService` yet. In fact, in Bootstrap it is explicitly disallowed and attempting to locate a Service before every `InitService` call has finished will fail: `Locate<T>()` and the generated `Instance` property throw an exception, and `TryLocate<T>()` returns `false`. You can locate and cache references to other services from work scheduled via `context.Scheduler.Schedule(...)` instead.
-
 # Accessing Services
 
-Any code that needs to locate a service, whether it's another service, game code, or editor tooling, uses the same set of mechanisms.
+The primary way to locate a service is through [Source Generation](Source-Generation). Applying the `[GenerateSingleton]` attribute to a service class generates static accessors directly on that class.
 
-The primary intended location mechanism utilizes [Source Generation](Source-Generation). Applying the `[GenerateSingleton]` attribute to a service class generates static accessors directly on that class.
-
-`App.Locate<T>()` and `App.TryLocate<T>()` are the manual way to access a service. `Locate<T>()` throws if the service can't be found. `TryLocate<T>(out T service)` returns `false` instead.
+`App.Locate<T>()` and `App.TryLocate<T>()` are the manual way to access a service. `Locate<T>()` throws if the service can't be found:
 
 ```csharp
 MatchmakingService matchmaking = App.Locate<MatchmakingService>();
+```
 
+`TryLocate<T>(out T service)` returns `false` instead:
+
+```csharp
 if (App.TryLocate(out MatchmakingService matchmaking))
 {
     matchmaking.StartMatch();
 }
 ```
-
-## Custom Bindings
-
-A service is normally located by its own declared type. A service that implements `IServiceWithCustomBindings` (see [Optional Capability Interfaces](#optional-capability-interfaces)) can additionally be located under other types, such as an interface it implements.
 
 # ServiceLists
 
@@ -104,17 +91,12 @@ A **ServiceList** is the asset that actually declares which services exist durin
 
 **Assets > Create > Bootstrap > ServiceList**
 
-An [Environment](Environments) references a single ServiceList, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different ServiceLists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile. ServiceList assets are never used directly. They're cloned first, so every AppSession utilizes fresh instances, instead of mutating the asset on disk.
-
-Environments are not used for edit mode. To use Services in edit mode you can provide a ServiceList via your project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)).
-
+At runtime, the ServiceList comes from the active [Environment](Environments). In edit mode, it comes from your project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)).
 
 ## Adding a Service
 
-Each element in the list starts as an empty slot with a **Create new IService** button. Clicking it opens a searchable dropdown of every concrete type in the project that implements `IService`, grouped by namespace. Picking one creates an instance and shows its serialized fields inline, the same as any other Unity object.
+Each element in the list starts as an empty slot with a **Create new IService** button, which opens a searchable dropdown of every service type in the project. Picking one creates an instance and shows its serialized fields inline.
 
 ## Initialization Order
 
 By default, services are initialized in the order they appear in their ServiceList. A service can override this by implementing `IServiceWithInitPriority`, which assigns it an explicit `InitPriority`. Lower values run first. This is how, for example, a logging service can guarantee it comes online before every other service that might want to log during its own initialization.
-
-There's no dependency graph or attribute-based ordering. If a service depends on another being ready first, that's expressed by giving it a higher `InitPriority` than its dependency.

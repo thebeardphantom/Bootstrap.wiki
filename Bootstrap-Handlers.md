@@ -1,82 +1,34 @@
-Bootstrap handlers are how you hook into the two edges of the [Bootstrap Flow](Bootstrap-Flow): once right before any service is created, and once right after every service has finished initializing.
+Bootstrap handlers let you hook into the two edges of the [Bootstrap Flow](Bootstrap-Flow): right before any service is created (`IPreBootstrapHandler`), and right after every service has finished initializing (`IPostBootstrapHandler`). Both are async, returning an `Awaitable`, and receive the session's `BootstrapContext`.
 
-## The Interfaces
+## Assigning a Handler
 
-```csharp
-public interface IPreBootstrapHandler
-{
-    Awaitable OnPreBootstrapAsync(in BootstrapContext context);
-}
-
-public interface IPostBootstrapHandler
-{
-    Awaitable OnPostBootstrapAsync(BootstrapContext context);
-}
-```
-
-`OnPreBootstrapAsync` runs at the `PreBootstrap` step, before service discovery. `OnPostBootstrapAsync` runs at the `PostBootstrap` step, after service init and the async task flush have both completed, so every service is fully live by the time it runs.
-
-## Assigning a Custom Handler
-
-An [Environment](Environments) has a `PreBootstrapHandler` and a `PostBootstrapHandler` field, each a polymorphic `[SerializeReference]` you assign the same way you add a service to a [ServiceList](Services#adding-a-service), by picking a concrete type implementing the interface from a dropdown.
-
-Setting one of these fields replaces the platform default for that slot entirely, it doesn't run alongside it. If you assign a custom `PostBootstrapHandler` and still want the default behavior (like restoring your edit mode scenes), your handler has to call into that behavior itself. See the example below.
+An [Environment](Environments) has a **Pre Bootstrap Handler** and a **Post Bootstrap Handler** field. Pick a type implementing the interface from the dropdown, the same way you [add a service](Services#adding-a-service). A handler you assign replaces the default for that slot instead of running alongside it.
 
 ## Default Handlers
 
-If an environment doesn't supply its own handler, one of these runs instead, depending on context:
-
-| Context | Handler | Behavior |
-|---|---|---|
-| Editor Play mode | `PlayModeBootstrapHandler` | Pre-bootstrap stashes the saved edit mode scene/selection snapshot onto the context. Post-bootstrap reloads those scenes and restores selection, as described in [Post Bootstrapping](Bootstrap-Flow#3-post-bootstrapping). |
-| Build | `BuildBootstrapHandler` | Pre-bootstrap does nothing. Post-bootstrap loads the scene at build index 1 (skipped during test runs). |
-
-Both are singletons (`PlayModeBootstrapHandler.Instance`, `BuildBootstrapHandler.Instance`) used for both the pre and post slots. You can also use `AppInstance.GetDefaultBootstrapHandlers` to get access to instances of the default implementations for your given execution environment (editor vs player build).
+When an environment leaves a slot empty, the default runs. The default pre-bootstrap handler does nothing. The default post-bootstrap handler loads your scenes, as described in [Post Bootstrapping](Bootstrap-Flow#3-post-bootstrapping).
 
 ### Addressables
 
-If the Addressables package is present, Bootstrap also ships `AddressablesBootstrapHandler`, a **post-bootstrap-only** handler you assign per environment (it's not an automatic default the way the two above are). Instead of loading a scene from the build list, it loads a scene by Addressables key:
-
-```csharp
-[field: SerializeField]
-private string Key { get; set; }
-
-[field: SerializeField]
-private LoadSceneParameters LoadSceneParameters { get; set; }
-```
-
-Assign it to an environment's `PostBootstrapHandler`, set its `Key` to the Addressables address of your scene, and it replaces `BuildBootstrapHandler`'s "load scene 1" behavior with an Addressables-sourced load instead.
+If the Addressables package is installed, you can assign `AddressablesBootstrapHandler` as an environment's post-bootstrap handler. It loads a scene by Addressables key instead of by build index.
 
 ## Writing Your Own
 
-Because setting a custom handler replaces the default rather than layering on top of it, a handler that wants to do extra work and keep the default behavior has to call the default itself. You can use `AppInstance.GetDefaultBootstrapHandlers` to get access to instances of the default implementations.
-
-Here's a post-bootstrap handler that checks whether one of the scenes you had open in edit mode is a specific gameplay scene, and if so, starts a game session before those scenes get loaded back in:
+Since a custom handler replaces the default, call the default yourself if you still want its behavior. `RuntimeAppInstance.GetDefaultBootstrapHandlers` gives you the defaults for the current context (editor or build):
 
 ```csharp
 [Serializable]
-public class CustomBootstrapHandler : IPostBootstrapHandler
+public class GameSessionBootstrapHandler : IPostBootstrapHandler
 {
     public async Awaitable OnPostBootstrapAsync(BootstrapContext context)
     {
-        // context.EditModeState can be null
-        List<string> loadedScenes = context.EditModeState?.LoadedScenes;
-        bool enteringGameplayScene = loadedScenes != null
-            && loadedScenes.Any(path => path.Contains("Gameplay"));
+        // Every service is live by now.
+        App.Locate<GameSessionService>().CreateSession();
 
-        if (enteringGameplayScene)
-        {
-            var gameSessionService = App.Locate<GameSessionService>();
-            gameSessionService.CreateSession();
-        }
-
-        // Still hand off to the default behavior, otherwise the edit mode
-        // scenes this handler just checked for never actually get restored.
-        App.Instance.GetDefaultBootstrapHandlers(
-            out _,
-            out IPostBootstrapHandler defaultPostBootstrapHandler)
+        // Hand off to the default handler so your scenes still get loaded.
+        var appInstance = App.GetInstance<RuntimeAppInstance>();
+        appInstance.GetDefaultBootstrapHandlers(out _, out IPostBootstrapHandler defaultPostBootstrapHandler);
         await defaultPostBootstrapHandler.OnPostBootstrapAsync(context);
     }
 }
 ```
-
