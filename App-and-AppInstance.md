@@ -6,6 +6,10 @@
 
 `App.GetExtension<T>()` returns the singleton instance of an extension type. To register one, implement the empty `IAppExtension` marker interface, give the type a public parameterless constructor, and declare it with `[assembly: AppExtensionType(typeof(YourExtension))]`. Discovery and creation of your extension will happen automatically.
 
+Use an extension for functionality that has to exist outside of any single session: before the first `AppInstance` bootstraps, between sessions, or across resets. Services can't fill that role, since they only exist while a session is running. For example, Bootstrap's own `StartupLogsAppExtension` queues log messages written before the log service is available, then hands them to the log service once it initializes.
+
+Because an extension outlives every `AppInstance`, it's subject to the same leaking-state problem as [static state](#editor-and-reset-safety). If it holds per-session state, subscribe to `App.AppInstanceDestroyed` and clear that state there.
+
 ## Resetting
 
 `App.Reset()` tears down the current `AppInstance` and bootstraps a new one without leaving play mode. At runtime it restarts from the bootstrap scene. In edit mode it re-bootstraps the edit mode services. This function only works if bootstrapping has finished (`BootstrapState` is `Ready`).
@@ -14,7 +18,7 @@
 
 Bootstrap minimizes static state to avoid hard-to-debug issues between [AppSessions](Glossary#appsession). Instead, a session's state lives on an `AppInstance`: its services, its task scheduler, and its current [bootstrap state](Bootstrap-Flow#2-bootstrapping). Only one exists at a time. Use `App.Instance` to get it, or `App.TryGetInstance` if there might not be one.
 
-Every `AppInstance` has a `SessionGuid` that uniquely identifies its session, which you can use to detect when the session has changed.
+Every `AppInstance` has a `SessionGuid` that uniquely identifies its session, which can be used as a mechanism to detect when the session has changed.
 
 ## Lifetime Token
 
