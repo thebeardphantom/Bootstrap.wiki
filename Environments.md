@@ -8,7 +8,7 @@ Bootstrap picks one environment per session:
 
 ## Play Mode in the Editor
 
-The selected environment is decided in the following order:
+The selected environment is decided in the following order.
 
 1. The environment mapped to the active scene, set with the **Bootstrap Environment** field in a scene asset's inspector.
 2. Otherwise, the project's **Default Play Mode Environment** (see [Bootstrap Settings](Bootstrap-Settings)).
