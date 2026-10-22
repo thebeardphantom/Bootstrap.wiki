@@ -81,11 +81,9 @@ Looking up another service from inside `InitService` itself isn't safe, since th
 
 # Accessing Services
 
-Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [Bootstrap Flow](Bootstrap-Flow)'s Service Binding step. There are two ways to do that lookup.
+Any code that needs to locate a service, whether it's another service, game code, or editor tooling, uses the same set of mechanisms:
 
-## Access Methods
-
-### `App.Locate<T>()` and `App.TryLocate<T>()`
+## `App.Locate<T>()` and `App.TryLocate<T>()`
 
 The most direct way to access a service. `Locate<T>()` throws if the service can't be found. `TryLocate<T>(out T service)` returns `false` instead.
 
@@ -98,7 +96,7 @@ if (App.TryLocate(out MatchmakingService matchmaking))
 }
 ```
 
-### Source-Generated Singleton Accessor
+## Source-Generated Singleton Accessor
 
 Applying [Source Generation](Source-Generation)'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
 
