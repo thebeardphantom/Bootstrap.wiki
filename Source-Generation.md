@@ -8,7 +8,7 @@ To use either attribute outside of Bootstrap's own code, the asmdef your class l
 
 # `[GenerateSingleton]`
 
-Generates a static accessor for a service, so callers don't have to go through [Services](Services#writing-services)'s `App.Locate<T>()` directly. Underneath, the generated member is just a thin wrapper around `ServiceRef<T>.Instance`.
+Generates a static accessor for a service, so callers don't have to go through [Services](Services)'s `App.Locate<T>()` directly. Underneath, the generated member is just a thin wrapper around `ServiceRef<T>.Instance`.
 
 ```csharp
 [GenerateSingleton]

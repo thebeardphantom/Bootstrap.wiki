@@ -20,7 +20,7 @@ A service must:
 
 Anything a service does immediately inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
-Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler.Schedule(...)` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-runtimeentrypoint)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
+Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler.Schedule(...)` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-bootstrapping)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
 ```csharp
 [Serializable]

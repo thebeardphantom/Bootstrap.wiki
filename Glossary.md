@@ -38,7 +38,7 @@ Shorthand for play mode in the editor or anytime during a built player's applica
 
 # Service
 
-A plain C# class implementing `IService`, added to a ServiceList. The basic unit of functionality Bootstrap wires up and initializes. See [Writing Services](Services#writing-services).
+A plain C# class implementing `IService`, added to a ServiceList. The basic unit of functionality Bootstrap wires up and initializes. See [Writing Services](Services).
 
 # ServiceList
 

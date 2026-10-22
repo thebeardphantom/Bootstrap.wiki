@@ -6,7 +6,7 @@ This creates a bootstrap scene wired into your build settings, a default environ
 
 # 2. Add Your First Service
 
-Next, [write your service class](Services#writing-services) and [add it to the ServiceList](Services#servicelists).
+Next, [write your service class](Services) and [add it to the ServiceList](Services#servicelists).
 
 # 3. Press Play
 

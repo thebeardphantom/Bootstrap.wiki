@@ -10,7 +10,7 @@ Package **6.29.0** Branch **release/6.0** At **3ece557** + working tree Previous
 
 new found in this pass partly fixed improved but still open likely depends on Unity, MSBuild, or Roslyn behavior that wasn't tested here
 
-[Bugs 0](#bugs) [Potential bugs 22](#potential) [Simplifications 21](#simplify) [Dead code 3](#dead) [Resolved 41](#fixed)
+[Bugs 0](#bugs) [Potential bugs 22](#potential-bugs-and-edge-cases) [Simplifications 21](#simplifications) [Dead code 3](#dead-code) [Resolved 41](#resolved)
 
 ## Bugs
 
