@@ -6,7 +6,7 @@ This creates a bootstrap scene wired into your build settings, a default environ
 
 # 2. Add Your First Service
 
-Next, [write your service class](Services#writing-services) and [add it to the ServiceList](Services#service-lists).
+Next, [write your service class](Services#writing-services) and [add it to the ServiceList](Services#servicelists).
 
 # 3. Press Play
 
@@ -14,7 +14,7 @@ Hit Play from whatever scene you're working in. Bootstrap will then run the flow
 
 # Next Steps
 
-- [Services](Services): how Service Lists work, and how to write and access a service
+- [Services](Services): how ServiceLists work, and how to write and access a service
 - [Environments](Environments): what an environment is, and how one gets chosen for play mode or a build
 - [Bootstrap Settings](Bootstrap-Settings): edit mode services, default environments, and the Project/User override system
 - [Bootstrap Flow](Bootstrap-Flow): exactly what happens between pressing Play and your game running

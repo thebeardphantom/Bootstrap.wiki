@@ -22,7 +22,7 @@ The editor-only half of `App`, `App.Editor.cs`, is what actually drives entering
 
 # AppInstance
 
-The Bootstrap library attempts to minimize static state as much as possible to avoid difficult-to-debug issues between [App Sessions](Glossary#app-session). One way it does so is by storing as much application state as possible in an instance of an object called an `AppInstance`. It stores its services, task scheduler, current lifecycle state, and a handful of identifiers for that particular session. `AppInstance` itself is abstract, so what you actually get is one of its subclasses, `PlayModeAppInstance`, `BuildAppInstance`, or `EditModeAppInstance` (the first two both derive from an intermediate `RuntimeAppInstance`). Only one `AppInstance` exists at a time, accessible through `App.Instance`.
+The Bootstrap library attempts to minimize static state as much as possible to avoid difficult-to-debug issues between [AppSessions](Glossary#appsession). One way it does so is by storing as much application state as possible in an instance of an object called an `AppInstance`. It stores its services, task scheduler, current lifecycle state, and a handful of identifiers for that particular session. `AppInstance` itself is abstract, so what you actually get is one of its subclasses, `PlayModeAppInstance`, `BuildAppInstance`, or `EditModeAppInstance` (the first two both derive from an intermediate `RuntimeAppInstance`). Only one `AppInstance` exists at a time, accessible through `App.Instance`.
 
 Every `AppInstance` has a **`SessionGuid`** uniquely identifying that particular session. This can be used as an indirect mechanism to detect session changes.
 

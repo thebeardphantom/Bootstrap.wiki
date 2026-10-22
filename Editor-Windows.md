@@ -11,9 +11,9 @@ Each checkbox controls one part of the scaffolding, all enabled by default:
 - **Create Bootstrap Scene**: creates a bootstrap scene at `Assets/Bootstrap/Bootstrap.unity`.
 - **Modify Scenes List**: adds that scene to the build settings scene list, at index 0.
 - **Create Default Environment**: creates a default [Environment](Environments) asset, sets it as both the project's **Default Play Mode Environment** and **Default Build Environment** (see [Bootstrap Settings](Bootstrap-Settings)), and maps it to the new bootstrap scene.
-- **Create Edit Mode Service List Asset**: creates a Service List asset and assigns it as the project's **Edit Mode Services** list.
+- **Create Edit Mode Service List**: creates a ServiceList asset and assigns it as the project's **Edit Mode Services** list.
 
-The default environment the wizard creates doesn't come with a Service List assigned yet. See [Quick Start](Quick-Start) for adding one and your first service.
+The default environment the wizard creates doesn't come with a ServiceList assigned yet. See [Quick Start](Quick-Start) for adding one and your first service.
 
 # Bootstrap Settings Window
 
@@ -69,8 +69,8 @@ A read-only view into whatever `AppInstance` is currently running, in edit mode 
 - **App Type**: the concrete `AppInstance` type currently running (e.g. `EditModeAppInstance`, `PlayModeAppInstance`).
 
 ### Services
-- **Source Asset**: a read-only reference to the on-disk [Service List](Services#service-lists) the active list was cloned from.
-- Below that, a read-only inspector of the active service list itself, so you can see which services are actually live without leaving Play mode or digging through the Project window for the cloned instance. This is the primary way to adjust serialized properties on live services.
+- **Source Asset**: a read-only reference to the on-disk [ServiceList](Services#servicelists) the active list was cloned from.
+- Below that, a read-only inspector of the active ServiceList itself, so you can see which services are actually live without leaving Play mode or digging through the Project window for the cloned instance. This is the primary way to adjust serialized properties on live services.
 
 If nothing is currently bootstrapped, all of the above is simply blank.
 

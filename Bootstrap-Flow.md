@@ -26,7 +26,7 @@ From there, an `AppInstance` is created and stepped through a fixed sequence of 
 |---|---|
 | `BootstrapHandlerDiscovery` | Determines which pre/post bootstrap handlers will run this session (the environment can supply its own; otherwise Bootstrap's defaults are used). |
 | `PreBootstrap` | Runs the pre-bootstrap handler, before any service exists. |
-| `ServiceDiscovery` | Clones the environment's [Service List](Services#service-lists) asset and reads the it's entries, sorting them by init priority. |
+| `ServiceDiscovery` | Clones the environment's [ServiceList](Services#servicelists) asset and reads the it's entries, sorting them by init priority. |
 | `ServiceBinding` | Registers each service under its type (and any additional types it declares) so it can be located later. |
 | `ServiceInit` | Calls `InitService` on every service, in priority order. |
 | `AsyncTaskFlush` | Waits for any work services scheduled during init to finish. |
@@ -61,14 +61,14 @@ This occurs when stopping play mode or when quitting a build.
 
 Stopping play mode happens in two steps:
 
-1. On `ExitingPlayMode`, the running `AppInstance` is told to quit. Every service that implements `IDisposable` is disposed, and the cloned service list used for this session is discarded.
+1. On `ExitingPlayMode`, the running `AppInstance` is told to quit. Every service that implements `IDisposable` is disposed, and the cloned ServiceList used for this session is discarded.
 2. On `EnteredEditMode`, the play-mode `AppInstance` reference is finally dropped, `playModeStartScene` is reset back to null, and a fresh edit-mode `AppInstance` is initialized from the project's **Edit Mode Services** list. This runs its own, much shorter bootstrap: discovery, binding, and init only, with no pre/post-bootstrap handlers involved.
 
 Unity itself is responsible for restoring your original scene setup when play mode ends. That part isn't something Bootstrap needs to manage; it's native editor behavior independent of `playModeStartScene`, which only affects what loads when *entering* play mode.
 
 ### In a Build
 
-During Application Quit the running `AppInstance` is told to quit. Every service that implements `IDisposable` is disposed, and the cloned service list used for this session is discarded.
+During Application Quit the running `AppInstance` is told to quit. Every service that implements `IDisposable` is disposed, and the cloned ServiceList used for this session is discarded.
 
 ## Edge Cases
 

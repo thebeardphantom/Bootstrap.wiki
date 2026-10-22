@@ -1,6 +1,6 @@
 # Writing Services
 
-A service is a **plain C# class** that is added to a [ServiceList](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
+A service is a **plain C# class** that is added to a [ServiceList](#servicelists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
 
 ```csharp
 public interface IService
@@ -11,7 +11,7 @@ public interface IService
 
 A service must:
 - Be a concrete class (not abstract, not an interface).
-- Not derive from `UnityEngine.Object` (no `MonoBehaviour`s or `ScriptableObject`s).
+- Not derive from `UnityEngine.Object` (no `MonoBehaviours` or `ScriptableObjects`).
 - Have a parameterless constructor.
 - Be decorated with the `[System.Serializable]` attribute.
 - Implement `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)).
@@ -22,7 +22,7 @@ A service must:
 
 Anything a service does immediately inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
-Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler()` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-runtimeentrypoint)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
+Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler.Schedule(...)` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-runtimeentrypoint)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
 ```csharp
 [Serializable]
@@ -70,18 +70,18 @@ A service can opt into additional behavior with these interfaces. These interfac
 | `IServiceWithCustomBindings` | Exposes the service under additional types (e.g. an interface it implements), instead of just its declared type |
 | `IServiceWithUpdateLoop` / `IServiceWithLateUpdateLoop` / `IServiceWithFixedUpdateLoop` | Per-frame callbacks, without needing a `MonoBehaviour` |
 
-Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked automatically when the [AppInstance](App-and-AppInstance#appinstance) is quitting or resetting.
+Your services can also implement `IDisposable`, and they will have their `Dispose()` method invoked automatically when the [AppInstance](App-and-AppInstance#appinstance) is quitting or resetting. This happens in reverse initialization order (services initialized *last* are disposed *first*).
 
 
 ## Referencing Other Services
 
-Services don't take constructor dependencies on each other. See [Accessing Services](#accessing-services) below for the ways to look one up instead.
+Services don't take constructor dependencies on each other. The Bootstrap library intentionally avoids inversion of control design. See the next section for ways to locate a Service.
 
-Looking up another service from inside `InitService` itself isn't safe, since that other service may not have run its own `InitService` yet. Do that lookup from cooperative work scheduled via `context.Scheduler()` instead, where every service is guaranteed to be ready.
+Looking up another service from inside `InitService` itself isn't safe, since that other Service may not have run its own `InitService` yet. In fact, in Bootstrap it is explicitly disallowed and attempting to locate a Service before every `InitService` call has finished will fail: `Locate<T>()` and the generated `Instance` property throw an exception, and `TryLocate<T>()` returns `false`. You can locate and cache references to other services from work scheduled via `context.Scheduler.Schedule(...)` instead.
 
 # Accessing Services
 
-Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [Bootstrap Flow](Bootstrap-Flow)'s Service Binding step. There are three ways to do that lookup.
+Any code that needs a service, whether it's another service, game code, or editor tooling, looks it up through the app's active service locator, populated during the [Bootstrap Flow](Bootstrap-Flow)'s Service Binding step. There are two ways to do that lookup.
 
 ## Access Methods
 
@@ -113,54 +113,43 @@ public partial class MatchmakingService : IService
 MatchmakingService.Instance.StartMatch();
 ```
 
-### `ServiceRef<T>`
-
-A cached wrapper around the same lookup: `ServiceRef<T>.Instance` and `ServiceRef<T>.TryGetInstance(out T instance)`. The first access resolves and caches the instance; later accesses return the cached value directly instead of hitting the locator again. The cache clears itself automatically whenever the App deinitializes, so it never holds on to a stale instance across a reset or play mode sessions.
+If you'd like to discourage repeated calls to the `.Instance` property you can also generate an `out` method:
 
 ```csharp
-MatchmakingService matchmaking = ServiceRef<MatchmakingService>.Instance;
-
-if (ServiceRef<MatchmakingService>.TryGetInstance(out MatchmakingService matchmaking))
+[GenerateSingleton(SingletonAccessors.OutMethod)]
+public partial class MatchmakingService : IService
 {
-    matchmaking.StartMatch();
+    // ...
 }
+
+// Elsewhere:
+MatchmakingService.GetInstance(out MatchmakingService matchmakingService);
+matchmakingService.StartMatch();
 ```
+
+You can generate both accessors by specifying `SingletonAccessors.OutMethod | SingletonAccessors.Property`.
 
 ## Custom Bindings
 
 A service is normally located by its own declared type. A service that implements `IServiceWithCustomBindings` (see [Optional Capability Interfaces](#optional-capability-interfaces)) can additionally be located under other types, such as an interface it implements.
 
-## Timing
+# ServiceLists
 
-None of these lookups succeed until the Service Binding step has completed. Looking one up any earlier, including from inside another service's own `InitService`, either throws (`Locate<T>()`) or fails (`TryLocate<T>(out T service)`, `TryGetInstance`).
-
-# Service Lists
-
-A **Service List** is the asset that actually declares which services exist. Everything else in Bootstrap (environments, [Quick Start](Quick-Start) setup, edit-mode tooling) ultimately points at one of these to know what to construct.
-
-## Creating a ServiceList asset
+A **ServiceList** is the asset that actually declares which services exist during any given AppSession. You can create one via
 
 **Assets > Create > Bootstrap > ServiceList**
 
-A Service List is just an ordered array of services. On its own it does nothing. It needs to be referenced somewhere before it's ever bootstrapped (see Where They're Used below).
+An [Environment](Environments) references a single ServiceList, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different ServiceLists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile. ServiceList assets are never used directly. They're cloned first, so every AppSession utilizes fresh instances, instead of mutating the asset on disk.
+
+Environments are not used for edit mode. To use Services in edit mode you can provide a ServiceList via your project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)).
+
 
 ## Adding a Service
 
-Each element in the list starts as an empty slot with a **Create new IService** button. Clicking it opens a searchable dropdown of every concrete type in the project that implements `IService`, grouped by namespace. Picking one creates an instance and shows its serialized fields inline, the same as any other Unity object. No scene objects or prefabs are involved. Everything lives directly in the asset.
-
-Because entries are added by type name rather than by dragging in a component, adding a new service to the project is as simple as [writing a class that implements `IService`](#writing-services). It then appears in the dropdown automatically.
+Each element in the list starts as an empty slot with a **Create new IService** button. Clicking it opens a searchable dropdown of every concrete type in the project that implements `IService`, grouped by namespace. Picking one creates an instance and shows its serialized fields inline, the same as any other Unity object.
 
 ## Initialization Order
 
-By default, services are initialized in the order they appear in the list. A service can override this by implementing `IServiceWithInitPriority`, which assigns it an explicit `InitPriority`; lower values run first. This is how, for example, a logging service can guarantee it comes online before every other service that might want to log during its own initialization.
+By default, services are initialized in the order they appear in their ServiceList. A service can override this by implementing `IServiceWithInitPriority`, which assigns it an explicit `InitPriority`. Lower values run first. This is how, for example, a logging service can guarantee it comes online before every other service that might want to log during its own initialization.
 
 There's no dependency graph or attribute-based ordering. If a service depends on another being ready first, that's expressed by giving it a higher `InitPriority` than its dependency.
-
-## Where They're Used
-
-A Service List isn't bootstrapped on its own. Something has to point at it:
-
-- An [Environment](Environments) references one Service List as its payload, and is what actually gets bootstrapped in play mode or in a build. Different environments can point at different Service Lists (or even share one), which is how a project can boot a different set of services depending on scene, platform, or build profile.
-- The project's **Edit Mode Services** setting (see [Bootstrap Settings](Bootstrap-Settings)) points at a standalone Service List that's bootstrapped continuously whenever the editor is open and not in play mode, independent of any environment.
-
-At runtime and in play mode, a Service List asset is never bootstrapped directly. It's cloned first, so every boot gets fresh service instances instead of mutating the asset on disk.

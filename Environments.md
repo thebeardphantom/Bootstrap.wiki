@@ -1,4 +1,4 @@
-An **Environment** is a named configuration that bundles one [Service List](Services#service-lists) with optional overrides for the [Bootstrap Handlers](Bootstrap-Handlers) that run around it. It's the piece that actually gets bootstrapped in play mode or in a build. Different scenes, platforms, or build profiles can each be mapped to a different environment, which is how a single project can boot a different set of services depending on context, without touching any code.
+An **Environment** is a named configuration that bundles one [ServiceList](Services#servicelists) with optional overrides for the [Bootstrap Handlers](Bootstrap-Handlers) that run around it. It's the piece that actually gets bootstrapped in play mode or in a build. Different scenes, platforms, or build profiles can each be mapped to a different environment, which is how a single project can boot a different set of services depending on context, without touching any code.
 
 # Creating an Environment
 
@@ -6,12 +6,12 @@ An **Environment** is a named configuration that bundles one [Service List](Serv
 
 A `BootstrapEnvironmentAsset` exposes three fields:
 
-- **Service List Asset** — the [Service List](Services#service-lists) this environment bootstraps. An environment with no Service List assigned, or one whose list has zero entries, is a no-op.
-- **Pre Bootstrap Handler** / **Post Bootstrap Handler** — optional per-environment overrides for the two [Bootstrap Handlers](Bootstrap-Handlers), assigned the same polymorphic-dropdown way you add a service to a Service List.
+- **Service List Asset** — the [ServiceList](Services#servicelists) this environment bootstraps. An environment with no ServiceList assigned, or one whose list has zero entries, is a no-op.
+- **Pre Bootstrap Handler** / **Post Bootstrap Handler** — optional per-environment overrides for the two [Bootstrap Handlers](Bootstrap-Handlers), assigned the same polymorphic-dropdown way you add a service to a ServiceList.
 
-Multiple environments can point at the same Service List, or each have their own. There's no partial-override or merge behavior between environments; picking a different one swaps the whole Service List and handler pair wholesale.
+Multiple environments can point at the same ServiceList, or each have their own. There's no partial-override or merge behavior between environments; picking a different one swaps the whole ServiceList and handler pair wholesale.
 
-An environment asset on disk is never bootstrapped directly. The moment it's selected for a session, it's cloned along with its Service List, so the project asset itself is never mutated by a play session or a build.
+An environment asset on disk is never bootstrapped directly. The moment it's selected for a session, it's cloned along with its ServiceList, so the project asset itself is never mutated by a play session or a build.
 
 # Choosing an Environment
 

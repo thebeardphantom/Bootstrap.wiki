@@ -1,6 +1,6 @@
 # Bootstrap Settings
 
-Bootstrap's settings, the default [environments](Environments), the [Edit Mode Services](Services#service-lists) list, and Bootstrap's editor flow, are split into two scopes, **Project** and **User**, edited from the [Bootstrap Settings Window](Editor-Windows#bootstrap-settings-window). This page covers what the two scopes mean and how to read settings from code; see [Editor Windows](Editor-Windows#bootstrap-settings-window) for the window itself.
+Bootstrap's settings, the default [environments](Environments), the [Edit Mode Services](Services#servicelists) list, and Bootstrap's editor flow, are split into two scopes, **Project** and **User**, edited from the [Bootstrap Settings Window](Editor-Windows#bootstrap-settings-window). This page covers what the two scopes mean and how to read settings from code; see [Editor Windows](Editor-Windows#bootstrap-settings-window) for the window itself.
 
 ## Project vs. User
 

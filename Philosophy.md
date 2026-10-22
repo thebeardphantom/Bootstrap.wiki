@@ -2,7 +2,7 @@ Bootstrap is built around one promise: you should be able to click Play, have yo
 
 # Predictable Initialization
 
-"Predictable" means a service never has to guess whether the rest of the app is ready. It doesn't mean every service initializes in some fixed, memorized order that every other service has to know about. By default, a [Service List](Services#service-lists) initializes its services in the order they're listed, and that's enough for most projects. When order actually matters, a service says so explicitly through `IServiceWithInitPriority`, rather than depending on where it happens to sit in the service list.
+"Predictable" means a service never has to guess whether the rest of the app is ready. It doesn't mean every service initializes in some fixed, memorized order that every other service has to know about. By default, a [ServiceList](Services#servicelists) initializes its services in the order they're listed, and that's enough for most projects. When order actually matters, a service says so explicitly through `IServiceWithInitPriority`, rather than depending on where it happens to sit in the ServiceList.
 
 This is also why [self setup and cooperative work](Services#self-setup-and-cooperative-work) are kept separate. A service's own `InitService` can only assume its own state is ready. Anything that touches another service is deferred until every service has had a chance to initialize, so that dependency never has to be reasoned about at the call site, it's structural.
 

@@ -4,7 +4,7 @@ A quick reference for the vocabulary used throughout this wiki. Each term links 
 
 The static core of Bootstrap. Holds the one currently running [`AppInstance`](#appinstance) and exposes the operations that don't belong on the instance itself, like locating a service or resetting. See [App](App-and-AppInstance#app).
 
-# App Session
+# AppSession
 
 Represents the entire lifetime of an [`AppInstance`](#appinstance).
 
@@ -22,11 +22,11 @@ The current phase of a session's lifecycle, `None`, `ServiceInit`, `Ready`, `Qui
 
 # Edit Mode Services
 
-A standalone Service List that stays bootstrapped any time the editor is open and not in Play mode, independent of any environment. See [Bootstrap Settings](Bootstrap-Settings).
+A standalone ServiceList that stays bootstrapped any time the editor is open and not in Play mode, independent of any environment. See [Bootstrap Settings](Bootstrap-Settings).
 
 # Environment
 
-A named configuration that points at one [Service List](#service-list) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can each be mapped to a different environment. See [Environments](Environments).
+A named configuration that points at one [ServiceList](#servicelist) and can optionally run logic just before or after bootstrapping. Different scenes, platforms, or build profiles can each be mapped to a different environment. See [Environments](Environments).
 
 # Live Service
 
@@ -38,11 +38,11 @@ Shorthand for play mode in the editor or anytime during a built player's applica
 
 # Service
 
-A plain C# class implementing `IService`, added to a Service List. The basic unit of functionality Bootstrap wires up and initializes. See [Writing Services](Services#writing-services).
+A plain C# class implementing `IService`, added to a ServiceList. The basic unit of functionality Bootstrap wires up and initializes. See [Writing Services](Services#writing-services).
 
-# Service List
+# ServiceList
 
-The asset that declares which services exist, as an ordered list. On its own it does nothing; something (an [environment](#environment), or the Edit Mode Services setting) has to reference it before it's ever bootstrapped. See [Service Lists](Services#service-lists).
+The asset that declares which services exist, as an ordered list. On its own it does nothing; something (an [environment](#environment), or the Edit Mode Services setting) has to reference it before it's ever bootstrapped. See [ServiceLists](Services#servicelists).
 
 # Service Locator
 

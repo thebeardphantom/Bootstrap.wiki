@@ -33,7 +33,7 @@ This library prioritizes features being documented in code, rather than on this 
 - [Quick Start](Quick-Start): set up a new project and get your first service running.
 - [Glossary](Glossary): a quick reference for the vocabulary used throughout this wiki.
 - [Philosophy](Philosophy): the core tenets Bootstrap is designed around.
-- [Services](Services): how to write a service, accessing services, and how Service List assets are created and used.
+- [Services](Services): how to write a service, accessing services, and how ServiceList assets are created and used.
 - [Environments](Environments): what an environment is, how it's created, and how one gets chosen for play mode or a build.
 - [App and AppInstance](App-and-AppInstance): the static `App` entry point and the per-session `AppInstance` behind it.
 - [Bootstrap Flow](Bootstrap-Flow): what happens from pressing Play through full game bootstrap, and back.
