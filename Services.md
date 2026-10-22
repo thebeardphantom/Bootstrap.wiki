@@ -81,11 +81,11 @@ Looking up another service from inside `InitService` itself isn't safe, since th
 
 # Accessing Services
 
-Any code that needs to locate a service, whether it's another service, game code, or editor tooling, uses the same set of mechanisms:
+Any code that needs to locate a service, whether it's another service, game code, or editor tooling, uses the same set of mechanisms.
 
-## `App.Locate<T>()` and `App.TryLocate<T>()`
+The primary intended location mechanism utilizes [Source Generation](Source-Generation). Applying the `[GenerateSingleton]` attribute to a service class generates static accessors directly on that class.
 
-The most direct way to access a service. `Locate<T>()` throws if the service can't be found. `TryLocate<T>(out T service)` returns `false` instead.
+`App.Locate<T>()` and `App.TryLocate<T>()` are the manual way to access a service. `Locate<T>()` throws if the service can't be found. `TryLocate<T>(out T service)` returns `false` instead.
 
 ```csharp
 MatchmakingService matchmaking = App.Locate<MatchmakingService>();
@@ -95,37 +95,6 @@ if (App.TryLocate(out MatchmakingService matchmaking))
     matchmaking.StartMatch();
 }
 ```
-
-## Source-Generated Singleton Accessor
-
-Applying [Source Generation](Source-Generation)'s `[GenerateSingleton]` to a service class generates a static accessor directly on that class, itself just a thin wrapper around `ServiceRef<T>.Instance`.
-
-```csharp
-[GenerateSingleton]
-public partial class MatchmakingService : IService
-{
-    // ...
-}
-
-// Elsewhere:
-MatchmakingService.Instance.StartMatch();
-```
-
-If you'd like to discourage repeated calls to the `.Instance` property you can also generate an `out` method:
-
-```csharp
-[GenerateSingleton(SingletonAccessors.OutMethod)]
-public partial class MatchmakingService : IService
-{
-    // ...
-}
-
-// Elsewhere:
-MatchmakingService.GetInstance(out MatchmakingService matchmakingService);
-matchmakingService.StartMatch();
-```
-
-You can generate both accessors by specifying `SingletonAccessors.OutMethod | SingletonAccessors.Property`.
 
 ## Custom Bindings
 
