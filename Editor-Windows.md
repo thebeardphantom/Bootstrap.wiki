@@ -16,6 +16,8 @@ This is the window for editing the settings described in [Bootstrap Settings](Bo
 
 ![Bootstrap settings, User tab](media/Settings-User-Tab.png)
 
+Any User setting can individually override its Project counterpart. On the User tab, check the box next to a setting to override it. A setting with no override falls back to the Project value.
+
 The window also contains a **Re-Bootstrap Edit Mode** button, which tears down and reinitializes the currently running edit-mode app instance. This is useful after modifying the current Edit Mode Services ServiceList.
 
 # Main Toolbar Dropdown
