@@ -1,4 +1,4 @@
-Bootstrap handlers let you hook into the two edges of the [Bootstrap Flow](Bootstrap-Flow): right before any service is created (`IPreBootstrapHandler`), and right after every service has finished initializing (`IPostBootstrapHandler`). Both are async, returning an `Awaitable`, and receive the session's `BootstrapContext`.
+Bootstrap handlers let you hook into two specific points of the [Bootstrap Flow](Bootstrap-Flow): right before any service is created (`IPreBootstrapHandler`), and right after every service has finished initializing (`IPostBootstrapHandler`).
 
 ## Assigning a Handler
 
@@ -6,7 +6,7 @@ An [Environment](Environments) has a **Pre Bootstrap Handler** and a **Post Boot
 
 ## Default Handlers
 
-When an environment leaves a slot empty, the default runs. The default pre-bootstrap handler does nothing. The default post-bootstrap handler loads your scenes, as described in [Post Bootstrapping](Bootstrap-Flow#3-post-bootstrapping).
+When an environment leaves a handler slot empty, the default runs. The default pre-bootstrap handler does nothing. The default post-bootstrap handler loads your scenes, as described in [Post Bootstrapping](Bootstrap-Flow#3-post-bootstrapping).
 
 ### Addressables
 
