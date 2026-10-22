@@ -4,11 +4,13 @@
 
 [github.com/thebeardphantom/Bootstrap](https://github.com/thebeardphantom/Bootstrap) · MIT License · C#
 
-## AI Usage Disclaimer
+## AI Usage Disclosure
 
-Bootstrap was entirely undocumented for the vast majority of its history. A library like this lives or dies based on the thoroughness and quality of its documentation. To assist with the massive task of building a detailed foundation for documentation with full coverage, **AI was utilized in generating this wiki, as well as the XML code documentation**. Both were iterated on and heavily reviewed by a human author for accuracy and clarity, and will continue to be. AI usage for Bootstrap's documentation will be temporary, as once documentation reaches full coverage, and the quality and coverage bars have been established, further upkeep by human authors will become vastly easier.
+AI was utilized in:
+- Performing full-repository scans to discover bugs. The output of these scans were generated reports, which were then utilized to harden the Bootstrap library *via hand-written fixes*. You can see an example report [here](Bootstrap-AI-Code-Review-Example).
+- Executing a full XML code doc generation pass over the entire repo, as well as this wiki (**except this disclosure**). Any content generated was then thoroughly reviewed, replaced, and edited by a human, and will continue to be.
 
-**AI was *not* used to generate *any* code in the Bootstrap repository, nor any part of this disclaimer.**
+**None of the code in the Bootstrap repository was generated with AI.** I take great pride that Bootstrap's design, philosophy and implementation are the result of human authoring.
 
 # About
 
@@ -30,7 +32,7 @@ This library prioritizes features being documented in code, rather than on this 
 - [Philosophy](Philosophy): the core tenets Bootstrap is designed around.
 - [Services](Services): how to write a service, accessing services, and how Service List assets are created and used.
 - [Environments](Environments): what an environment is, how it's created, and how one gets chosen for play mode or a build.
-- [App and AppInstance](App): the static `App` entry point and the per-session `AppInstance` behind it.
+- [App and AppInstance](App-and-AppInstance): the static `App` entry point and the per-session `AppInstance` behind it.
 - [Bootstrap Flow](Bootstrap-Flow): what happens from pressing Play through full game bootstrap, and back.
 - [Source Generation](Source-Generation): the `[GenerateSingleton]` and `[GenerateLogger]` attributes.
 - [Bootstrap Settings](Bootstrap-Settings): the Project and User setting scopes, and how overrides resolve.
