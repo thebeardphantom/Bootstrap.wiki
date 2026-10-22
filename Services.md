@@ -1,6 +1,6 @@
 # Writing Services
 
-A service is a **plain C# class** that implements `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)) and is added to a [Service List](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
+A service is a **plain C# class** that is added to a [ServiceList](#service-lists) asset. This section covers what's required to write one and the optional interfaces that add extra behavior.
 
 ```csharp
 public interface IService
@@ -13,12 +13,14 @@ A service must:
 - Be a concrete class (not abstract, not an interface).
 - Not derive from `UnityEngine.Object` (no `MonoBehaviour`s or `ScriptableObject`s).
 - Have a parameterless constructor.
+- Be decorated with the `[System.Serializable]` attribute.
+- Implement `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)).
 
-`InitService` is where setup happens, but it should be limited to **self setup**: work that only touches this service's own state. Anything that depends on another service should be scheduled as **cooperative work** instead. See [Self Setup and Cooperative Work](#self-setup-and-cooperative-work) for more details.
+`InitService` is where setup happens, but should be limited to **self setup**: work that only touches that service's own state. Anything that depends on another service should be scheduled as **cooperative work** during `InitService`, instead. This is covered in the next section.
 
 ## Self Setup and Cooperative Work
 
-`InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. Anything a service does inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
+Anything a service does immediately inside `InitService` should be **self setup**: work that only touches its own state and doesn't assume any other service is ready yet.
 
 Work that depends on other services is **cooperative work**, and belongs in `context.Scheduler()` calls instead of running inline. Scheduled work doesn't run until every service has finished `InitService` (the [`AsyncTaskFlush` step of the Bootstrap Flow](Bootstrap-Flow#2-runtimeentrypoint)), so by the time it actually runs, every other service is guaranteed to exist and have finished its own self setup.
 
@@ -53,6 +55,8 @@ public class SaveDataService : IService
     }
 }
 ```
+
+`InitService` runs in priority order (see [Initialization Order](#initialization-order) below), which means a lower-priority service's `InitService` can run before a higher-priority service has had its own `InitService` called at all. 
 
 `Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
 

@@ -16,12 +16,15 @@ AI was utilized in:
 
 Bootstrap is an application lifecycle framework for Unity. Time and time again, developers hit the same architectural issues in their Unity projects:
 
-1. Their game code attempts to use services before they've been created (i.e. during `Awake`/`Start`).
+1. Game code attempts to use services before they've been created (i.e. during `Awake`/`Start`).
 2. Entering play mode isn't as simple as hitting Play. Most projects either require opening a dedicated bootstrap scene before entering play mode, or have their own custom "enter playmode" menu item which does that for you. Even with such a mechanism, you then have to navigate (in play mode) to whatever scenes you were working on in edit mode.
 
-Bootstrap addresses both of these directly:
+Bootstrap addresses these issues directly:
 
-You can hit Play from whatever scenes you're editing and Bootstrap will run its consistent initialization flow before automatically loading the scenes you had open in edit mode. Services are defined in project-wide assets which can be edited anywhere easily. The consistent bootstrapping mechanisms ensure that your game code doesn't have to deal with service null checks, guessing at initialization order, or defensive workarounds for "is this ready?" It also ensures that your player build experience is consistent with your editor play mode experience.
+- You can hit Play from whatever scenes you're editing and Bootstrap will run its consistent initialization flow before automatically loading the scenes you had open in edit mode.
+- Services are defined in project-wide assets which can be edited anywhere easily.
+- The consistent bootstrapping mechanisms ensure that your game code doesn't have to deal with service null checks, guessing at initialization order, or defensive workarounds.
+- The player build experience is consistent with the editor play mode experience.
 
 ## Wiki
 This library prioritizes features being documented in code, rather than on this wiki. This prevents information from getting out of sync with code changes.

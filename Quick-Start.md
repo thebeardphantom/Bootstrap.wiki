@@ -6,13 +6,11 @@ This creates a bootstrap scene wired into your build settings, a default environ
 
 # 2. Add Your First Service
 
-The default environment the wizard created doesn't come with a Service List assigned yet. Create one (**Assets > Create > Bootstrap > ServiceList**) and assign it to the environment's Service List field.
-
-From there, add a service to the list the same way described in [Service Lists](Services#service-lists). See [Writing Services](Services#writing-services) if you don't have one to add yet.
+Next, [write your service class](Services#writing-services) and [add it to the ServiceList](Services#service-lists).
 
 # 3. Press Play
 
-That's it. Hit Play from whatever scene you're working in. Bootstrap runs the flow described in [Bootstrap Flow](Bootstrap-Flow): it boots through the bootstrap scene, initializes your service, and drops you back into the scene you were editing.
+Hit Play from whatever scene you're working in. Bootstrap will then run the flow described in [Bootstrap Flow](Bootstrap-Flow): it boots through the bootstrap scene, initializes your service, and drops you back into the scenes you had open in edit mode.
 
 # Next Steps
 
