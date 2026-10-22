@@ -16,4 +16,4 @@ The [Bootstrap Flow](Bootstrap-Flow) means that clicking Play always redirects t
 
 # Services as Plain C# Objects
 
-Services are low level objects that shouldn't share the same lifecycle as the rest of the objects in a scene, and using `DontDestroyOnLoad` is just a workaround that doesn't quite bring the object lifecycle back into user control. And when necessary the specialized service interfaces provides you with access to Update/FixedUpdate/LateUpdate.
+Services are low level objects that shouldn't share the same lifecycle as the rest of the objects in a scene, and using `DontDestroyOnLoad` is just a workaround that doesn't quite bring the object lifecycle back into user control. And when necessary, the [specialized service interfaces](Services#specialized-service-interfaces) provide you with access to Update/FixedUpdate/LateUpdate.

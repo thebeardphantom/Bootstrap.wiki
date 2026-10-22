@@ -10,7 +10,7 @@ When you press Play, Bootstrap prepares to redirect play mode automatically thro
 
 Otherwise:
 1. If an untitled scene is open, you're prompted to save it. Declining cancels play mode. You're also prompted to save any other modified scenes.
-2. Bootstrap picks which [environment](Environments) to boot. See [Choosing an Environment](Environments#choosing-an-environment).
+2. Bootstrap picks which [environment](Environments) to boot. See [Environment Selection](Environments#environment-selection).
 3. Bootstrap remembers which scenes you have open and what you have selected, then starts play mode in the bootstrap scene (the first scene in your build's scene list).
 
 ## 2. Bootstrapping

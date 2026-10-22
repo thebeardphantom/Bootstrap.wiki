@@ -12,7 +12,7 @@ A service must:
 - Not derive from `UnityEngine.Object` (no `MonoBehaviours` or `ScriptableObjects`).
 - Have a parameterless constructor.
 - Be decorated with the `[System.Serializable]` attribute.
-- Implement `IService` (or one of the other [optional service interfaces](#optional-capability-interfaces)).
+- Implement `IService` (or one of the other [specialized service interfaces](#specialized-service-interfaces)).
 
 ## Self Setup and Cooperative Work
 
@@ -54,7 +54,7 @@ public class SaveDataService : IService
 
 `Scheduler.Schedule` also accepts a plain `Action` for cooperative work that doesn't need to run asynchronously.
 
-## Optional Capability Interfaces
+## Specialized Service Interfaces
 
 A service can opt into additional behavior with these interfaces. These interfaces below already extend `IService`, so **they're implemented instead of `IService`, not alongside it**:
 
